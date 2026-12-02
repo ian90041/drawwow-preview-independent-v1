@@ -145,10 +145,10 @@
       <article class="spotlight-card">
         <a class="spotlight-media" href="${escapeHtml(coverHref)}" target="_blank" rel="noopener noreferrer" aria-label="前往單集文章：${escapeHtml(ep.title)}">
           ${buildThumbTag(ep, true)}
-          <span class="issue-stamp">最新 · EP.${String(epNumber).padStart(2, "0")}</span>
         </a>
         <div class="spotlight-body">
           <div class="ep-meta">
+            <span class="ep-badge">最新 · EP.${String(epNumber).padStart(2, "0")}</span>
             <time datetime="${escapeHtml(ep.date)}">${escapeHtml(formatDate(ep.date))}</time>
             <span class="ep-meta-sep" aria-hidden="true">/</span>
             <span>畫畫可以當飯吃</span>
@@ -353,7 +353,7 @@
         gridEl.innerHTML = `
           <div class="empty-state" style="grid-column: 1 / -1;">
             <p>找不到符合「${escapeHtml(query.trim())}」的訪談單集。</p>
-            <button type="button" class="btn btn-secondary" id="reset-catalog-btn">清除篩選，查看全部 ${total} 集</button>
+            <button type="button" class="btn btn-sketch" id="reset-catalog-btn">清除篩選，查看全部 ${total} 集 →</button>
           </div>
         `;
         const resetBtn = document.getElementById("reset-catalog-btn");
@@ -394,7 +394,7 @@
         loadMoreWrap.hidden = !hasMore;
         if (hasMore) {
           const remaining = matched.length - visible.length;
-          loadMoreBtn.textContent = `展開其餘 ${remaining} 集（顯示全部 ${matched.length} 集）`;
+          loadMoreBtn.textContent = `展開其餘 ${remaining} 集（共 ${matched.length} 集）→`;
         }
       }
     }

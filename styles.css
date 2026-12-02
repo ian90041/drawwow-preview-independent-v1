@@ -591,18 +591,21 @@ section[id] {
   text-align: center;
 }
 
-/* Delicate hand-drawn pen & sketchbook watermark behind centered text */
-.hero-watermark {
+/* Delicate hand-drawn fineliner sketch watermark behind centered text */
+.hero-watermark-img {
   position: absolute;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%);
-  width: min(420px, 92vw);
-  height: auto;
-  color: var(--ink-dark);
-  opacity: 0.075;
+  transform: translate(-50%, -48%);
+  width: min(460px, 96vw);
+  max-height: 112%;
+  object-fit: contain;
+  opacity: 0.16;
+  mix-blend-mode: multiply;
   pointer-events: none;
   z-index: 0;
+  -webkit-mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 72% at 50% 50%, #000 55%, transparent 100%);
 }
 
 .hero-inner {
@@ -1358,6 +1361,222 @@ section[id] {
 }
 
 /* ==========================================================================
+   Beginner Illustration, Ian Portrait & Multi-Page Components (Drawing / About)
+   ========================================================================== */
+
+.beginner-visual {
+  margin-top: 18px;
+  border-radius: var(--radius-md);
+  border: var(--border-ink);
+  box-shadow: 3px 4px 0 var(--ink-dark);
+  overflow: hidden;
+  background-color: var(--bg-card);
+  aspect-ratio: 4 / 3;
+}
+
+.beginner-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-snippet-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.about-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  border: var(--border-ink);
+  box-shadow: 3px 3px 0 var(--ink-dark);
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--bg-sand);
+}
+
+.about-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* About Page Hero Split */
+.about-hero-card {
+  background-color: var(--bg-card);
+  border: var(--border-ink-thick);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 24px 20px;
+  display: grid;
+  gap: 22px;
+  align-items: center;
+}
+
+.about-portrait-frame {
+  width: min(260px, 72vw);
+  margin-inline: auto;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-lg);
+  border: var(--border-ink-thick);
+  box-shadow: 5px 6px 0 var(--ink-dark);
+  overflow: hidden;
+  background-color: var(--bg-sand);
+}
+
+.about-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Step & Roadmap Grid (Drawing Hub) */
+.step-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.step-card {
+  background-color: var(--bg-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card-sm);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.step-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 7px;
+  background-color: var(--bg-sand);
+  border: 1.5px solid var(--ink-dark);
+  font-family: var(--font-num);
+  font-size: 0.78125rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+}
+
+.step-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+  line-height: 1.38;
+}
+
+.step-desc {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  line-height: 1.68;
+}
+
+.step-links {
+  display: grid;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 6px;
+}
+
+.step-item-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-radius: 9px;
+  background-color: var(--bg-paper);
+  border: 1.5px solid var(--ink-dark);
+  box-shadow: 2px 2px 0 var(--ink-dark);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  transition: transform 130ms var(--ease), box-shadow 130ms var(--ease), background-color 130ms var(--ease);
+}
+
+.step-item-link:hover {
+  background-color: var(--bg-sand);
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink-dark);
+}
+
+.step-item-link span:last-child {
+  color: var(--ink-warm);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* Tactile Accordion (inspired by sketch-course "點選 + 展開") */
+.accordion-list {
+  display: grid;
+  gap: 12px;
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.sketch-accordion {
+  background-color: var(--bg-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: 3px 4px 0 var(--ink-dark);
+  overflow: hidden;
+}
+
+.sketch-accordion summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 0.9875rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+}
+
+.sketch-accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-plus {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1.5px solid var(--ink-dark);
+  background-color: var(--bg-sand);
+  color: var(--ink-dark);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+  transition: transform 180ms var(--ease), background-color 180ms var(--ease);
+}
+
+.sketch-accordion[open] .accordion-plus {
+  transform: rotate(45deg);
+  background-color: var(--ink-dark);
+  color: var(--bg-paper);
+}
+
+.accordion-body {
+  padding: 0 18px 18px;
+  font-size: 0.9375rem;
+  line-height: 1.78;
+  color: var(--ink-muted);
+  border-top: 1.5px dashed rgba(89, 58, 55, 0.20);
+  padding-top: 14px;
+}
+
+/* ==========================================================================
    Site Footer
    ========================================================================== */
 
@@ -1487,9 +1706,30 @@ section[id] {
 
   .beginner-frame {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    align-items: start;
+    align-items: center;
     padding: 36px 34px;
     gap: 32px;
+  }
+
+  .about-hero-card {
+    grid-template-columns: 260px minmax(0, 1fr);
+    padding: 34px 36px;
+    gap: 34px;
+  }
+
+  .about-portrait-frame {
+    width: 260px;
+    margin-inline: 0;
+  }
+
+  .step-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .hero-watermark-img {
+    width: 520px;
+    opacity: 0.15;
   }
 
   .letter-card {
@@ -1515,7 +1755,8 @@ section[id] {
 }
 
 @media (min-width: 1024px) {
-  .card-grid-3 {
+  .card-grid-3,
+  .step-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

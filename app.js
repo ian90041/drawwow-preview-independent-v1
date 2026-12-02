@@ -426,8 +426,37 @@
     renderGrid();
   }
 
+  function initPortraitFallbacks() {
+    var fallbackSvg =
+      "data:image/svg+xml," +
+      encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">' +
+          '<rect width="240" height="240" fill="#F0E3CC"/>' +
+          '<circle cx="120" cy="92" r="40" fill="#FAF7F0" stroke="#593A37" stroke-width="5"/>' +
+          '<path d="M52 212c8-40 34-62 68-62s60 22 68 62" fill="#FAF7F0" stroke="#593A37" stroke-width="5" stroke-linecap="round"/>' +
+          '<circle cx="106" cy="88" r="4" fill="#593A37"/>' +
+          '<circle cx="134" cy="88" r="4" fill="#593A37"/>' +
+          '<path d="M107 104c7 8 19 8 26 0" fill="none" stroke="#80602B" stroke-width="4" stroke-linecap="round"/>' +
+        '</svg>'
+      );
+
+    document.querySelectorAll("img[data-portrait-fallback]").forEach(function (img) {
+      function applyFallback() {
+        if (!img.dataset.portraitFallbackUsed) {
+          img.dataset.portraitFallbackUsed = "1";
+          img.src = fallbackSvg;
+        }
+      }
+      img.addEventListener("error", applyFallback);
+      if (img.complete && img.naturalWidth === 0) {
+        applyFallback();
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initMobileMenu();
+    initPortraitFallbacks();
     const list = typeof episodes !== "undefined" && Array.isArray(episodes) ? episodes : [];
     initSharedEpisodeMounts(list);
     initCatalog(list);

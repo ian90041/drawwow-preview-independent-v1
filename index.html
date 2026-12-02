@@ -124,13 +124,13 @@
   </div>
 
   <main id="main-content">
-    <!-- 1. Hero 首屏（置中手繪線稿浮水印＋雙色重點標題＋立體硬陰影按鈕） -->
+    <!-- 1. Hero 首屏（手繪線稿浮水印＋5 分類資料夾索引分頁） -->
     <section class="band band-paper hero">
       <img class="hero-watermark-img" src="./assets/hero-sketch.webp" alt="" width="960" height="1280" decoding="async">
 
       <div class="container hero-inner">
         <h1 class="hero-title">
-          畫畫可以<span class="hl">當飯吃</span><br>帶你聽真實的創作路
+          畫畫可以<span class="hl">當飯吃</span>
         </h1>
 
         <p class="hero-sub">
@@ -138,23 +138,18 @@
         </p>
 
         <p class="hero-lead">
-          我是伊恩，我邀請靠創作工作的人聊聊第一個案子怎麼來、收入怎麼累積，以及他們怎麼一步步走到今天。
+          我是伊恩，我邀請已經靠創作生活的人聊聊真實做法。挑一個你現在最想解的主題，我帶你從最適合的一集開始。
         </p>
 
-        <div class="hero-actions">
-          <a class="btn btn-sketch" href="./interviews.html">探索訪談節目 →</a>
-          <a class="btn btn-ink" href="https://drawwow.com/subscribe/" target="_blank" rel="noopener noreferrer">免費訂閱電子報 →</a>
+        <div class="binder-wrap" aria-label="依問題挑選第一集訪談">
+          <div class="binder-tabs" id="binder-tabs" role="tablist" aria-label="訪談主題分類"></div>
+          <p class="sr-only" id="binder-live-status" role="status" aria-live="polite"></p>
+          <div class="binder-panel" id="binder-panel" role="tabpanel"></div>
         </div>
 
-        <div class="hero-proof">
-          <span class="hero-proof-item">
-            <span class="hero-proof-dot" aria-hidden="true"></span>
-            已收錄 <strong data-episode-count>36</strong> 位創作者真實故事
-          </span>
-          <span class="hero-proof-item">
-            <span class="hero-proof-dot" aria-hidden="true"></span>
-            每集並列影片、Podcast 與文章
-          </span>
+        <div class="hero-actions">
+          <a class="btn btn-sketch" href="./interviews.html">瀏覽全部 <span data-episode-count>36</span> 集訪談 →</a>
+          <a class="btn btn-ink" href="https://drawwow.com/subscribe/" target="_blank" rel="noopener noreferrer">免費訂閱電子報 →</a>
         </div>
       </div>
     </section>
@@ -240,26 +235,8 @@
       </div>
     </section>
 
-    <!-- 4. 精選集數（按讀者問題挑選） -->
-    <section class="band band-sand" aria-labelledby="featured-heading">
-      <div class="container">
-        <div class="section-head">
-          <span class="section-kicker">不知道從哪一集開始？</span>
-          <div class="section-head-row">
-            <h2 class="section-title" id="featured-heading">先挑你現在最想解的<span class="hl">三個問題</span></h2>
-            <a class="text-link" href="./interviews.html">進總覽依主題篩選 →</a>
-          </div>
-          <p class="section-desc">
-            三集不同階段的創作者對談，每一集都能自由選看影片、聽 Podcast，或直接閱讀整理好的全文。
-          </p>
-        </div>
-
-        <div class="card-grid card-grid-3" id="featured-episodes-mount"></div>
-      </div>
-    </section>
-
-    <!-- 5. 伊恩的每週來信（明信片感立體卡片） -->
-    <section class="band band-paper" aria-labelledby="newsletter-heading">
+    <!-- 4. 伊恩的每週來信（明信片感立體卡片） -->
+    <section class="band band-sand" aria-labelledby="newsletter-heading">
       <div class="container">
         <div class="letter-card">
           <span class="letter-stamp">伊恩的每週來信</span>
@@ -281,8 +258,8 @@
       </div>
     </section>
 
-    <!-- 6. 子彈筆記 & 關於伊恩（附伊恩頭像與原畫WOW！說明） -->
-    <section class="band band-sand" aria-labelledby="pillars-heading">
+    <!-- 5. 子彈筆記 & 關於伊恩（附伊恩頭像與原畫WOW！說明） -->
+    <section class="band band-paper" aria-labelledby="pillars-heading">
       <div class="container">
         <h2 id="pillars-heading" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">子彈筆記與關於伊恩</h2>
         <div class="dual-pillars">

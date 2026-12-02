@@ -1,5 +1,5 @@
 /* ==========================================================================
-   畫畫可以當飯吃 — Independent Preview Interaction & Renderer
+   畫畫可以當飯吃 — Interactive Binder Tabs, Catalog Filter & Renderer
    Reads global `episodes` array from ./episodes.js
    ========================================================================== */
 
@@ -7,29 +7,18 @@
   "use strict";
 
   const FEATURED_SPEC = [
-    {
-      num: "01",
-      question: "怎麼接到第一個案子",
-      slug: "hsiehao"
-    },
-    {
-      num: "02",
-      question: "怎麼讓畫畫逐步變成收入",
-      slug: "yodaart"
-    },
-    {
-      num: "03",
-      question: "怎麼做出自己的產品",
-      slug: "umae"
-    }
+    { num: "01", question: "怎麼接到第一個案子", slug: "hsiehao" },
+    { num: "02", question: "怎麼讓畫畫逐步變成收入", slug: "yodaart" },
+    { num: "03", question: "怎麼做出自己的產品", slug: "umae" }
   ];
 
   const THEME_DEFINITIONS = [
     { id: "all", label: "全部" },
-    { id: "freelance", label: "接案與報價" },
-    { id: "transition", label: "斜槓與轉職" },
-    { id: "products", label: "開課與產品" },
-    { id: "business", label: "品牌與商業思維" }
+    { id: "freelance", label: "接案報價" },
+    { id: "transition", label: "斜槓轉職" },
+    { id: "products", label: "產品IP" },
+    { id: "teaching", label: "開課出書" },
+    { id: "business", label: "品牌心法" }
   ];
 
   const EPISODE_THEMES = {
@@ -38,38 +27,182 @@
     yodaart: ["transition"],
     hsiehao: ["freelance"],
     daphne: ["freelance"],
-    getao: ["transition"],
-    "zendala-snow": ["products"],
-    kai: ["products"],
+    getao: ["transition", "business"],
+    "zendala-snow": ["teaching"],
+    kai: ["teaching", "products"],
     joanne: ["transition"],
     "cm-interview": ["business"],
-    roy: ["products"],
+    roy: ["teaching"],
     tsaotsao: ["products", "business"],
     xinxiongceng: ["freelance"],
-    waki: ["transition", "business"],
-    peppy: ["freelance"],
+    waki: ["business", "transition"],
+    peppy: ["freelance", "teaching"],
     ariya: ["business"],
     "ian-jacky": ["transition"],
-    bananalin: ["business"],
+    bananalin: ["products", "business"],
     clapdesign: ["freelance"],
     mvp: ["products", "business"],
-    bomoo: ["transition"],
+    bomoo: ["transition", "products"],
     mindslow: ["business"],
-    livwan: ["products", "business"],
+    livwan: ["teaching", "business"],
     lofy: ["transition"],
     bearpudding: ["freelance"],
-    snowflake: ["transition"],
+    snowflake: ["transition", "freelance"],
     koi: ["transition"],
     shan: ["freelance"],
-    cindy_draw_life: ["transition", "products"],
+    cindy_draw_life: ["teaching", "transition"],
     "just-ask": ["freelance"],
     mingzhi: ["business"],
     jimmy: ["freelance"],
     baimao: ["freelance"],
-    mika: ["products", "business"],
+    mika: ["products"],
     "xian-xian": ["freelance"],
-    one_effort_a_day: ["transition"]
+    one_effort_a_day: ["teaching", "transition"]
   };
+
+  /* 5-Category Starter Binder inside Home Hero (3 curated picks per category) */
+  const BINDER_CATEGORIES = [
+    {
+      id: "freelance",
+      tabLabel: "接案報價",
+      fullLabel: "接案與報價",
+      picks: [
+        {
+          slug: "hsiehao",
+          shortName: "謝浩",
+          guest: "謝浩 · 設計師",
+          headline: "從英文系到萬波設計師：靠人脈打開接案、從估時薪學會報價",
+          takeaway: "謝浩從攝影助理與小案子起步，離職開工作室後把生活分享和作品集分開，並從估時薪、算工時開始建立自己的設計報價方式。"
+        },
+        {
+          slug: "baimao",
+          shortName: "白髦",
+          guest: "白髦 · 30 年資深設計師",
+          headline: "接案報價總是怕被坑？先學會定義作品的商業價值",
+          takeaway: "累積 30 年設計實戰的資深前輩，誠實拆解新手報價常見盲點，陪你看懂案主真正在意的是什麼，不再只能低價搶案。"
+        },
+        {
+          slug: "wispofblue",
+          shortName: "一縷藍",
+          guest: "一縷藍裏室設計",
+          headline: "會畫圖之後必補的接案功課：先談預算、設定提案範圍",
+          takeaway: "從手繪插畫跨入室內設計創業，分享怎麼把空間想像畫成真實提案，以及從碰壁經驗裡學會的預算溝通與界線。"
+        }
+      ]
+    },
+    {
+      id: "transition",
+      tabLabel: "斜槓轉職",
+      fullLabel: "斜槓與轉職",
+      picks: [
+        {
+          slug: "yodaart",
+          shortName: "魷大",
+          guest: "魷大 · 插畫家",
+          headline: "一週只上班 3 天就能靠畫畫維生：3 種插畫收入來源怎麼配",
+          takeaway: "不急著一次裸辭，而是把時間清楚切給公司設計工作、商業接案與原創作品，慢慢把插畫累積成能支撐生活的收入結構。"
+        },
+        {
+          slug: "joanne",
+          shortName: "Joanne",
+          guest: "Joanne · 《斜槓先修班》",
+          headline: "想靠畫畫賺錢要先離職嗎？不如讓正職先投資你的副業",
+          takeaway: "與其還沒驗證市場就裸辭拼一波，不如先用正職薪水當後盾，在下班時間穩紮穩打測試變現模式，降低轉職焦慮。"
+        },
+        {
+          slug: "koi",
+          shortName: "扣乙 Koi",
+          guest: "扣乙 Koi · 插畫家",
+          headline: "從上班族轉型自由接案：辭職不焦慮的過渡準備",
+          takeaway: "回顧從穩定上班族走到自由插畫家的真實心路歷程，聊辭職前該準備哪些作品、存款與心態，讓轉型更踏實。"
+        }
+      ]
+    },
+    {
+      id: "products",
+      tabLabel: "產品IP",
+      fullLabel: "產品與 IP",
+      picks: [
+        {
+          slug: "umae",
+          shortName: "奧馬水彩",
+          guest: "奧馬水彩 · 台灣在地顏料品牌",
+          headline: "用花蓮石材廢料調色，一場盲測讓台灣水彩走進畫家手上",
+          takeaway: "從拿掉品牌標籤的水彩盲測開始，聊一個在地顏料品牌怎麼克服陌生市場、反覆測試色料，做出讓專業畫家驚豔的產品。"
+        },
+        {
+          slug: "tsaotsao",
+          shortName: "曹曹",
+          guest: "曹曹 · 插畫創業者",
+          headline: "從實習生到公司老闆：產品化募資與一人公司的商業思維",
+          takeaway: "分享如何跳脫純接案的時間上限，透過產品化募資、善用青創資源與經營一人公司，把插畫做成能放大規模的事業。"
+        },
+        {
+          slug: "mika",
+          shortName: "Mika",
+          guest: "Mika · 插畫家",
+          headline: "從幫朋友畫喜帖，一步步長出自己的原創 IP 變現之路",
+          takeaway: "原本只是幫身邊朋友設計喜帖，如何在客製接案與原創創作之間找到定位，逐步建立辨識度高的個人 IP 與商品線。"
+        }
+      ]
+    },
+    {
+      id: "teaching",
+      tabLabel: "開課出書",
+      fullLabel: "開課與出書",
+      picks: [
+        {
+          slug: "roy",
+          shortName: "Roy",
+          guest: "Roy · 油性粉彩插畫老師",
+          headline: "一盒油性粉彩也能開出爆款插畫課，做成一門長久生意",
+          takeaway: "不用複雜昂貴媒材，從一盒親民的油性粉彩切入教學，拆解怎麼設計初學者畫得出成就感的課程，一路開班授課養活自己。"
+        },
+        {
+          slug: "zendala-snow",
+          shortName: "白雪老師",
+          guest: "白雪老師 · 禪繞畫認證教師",
+          headline: "沒美術背景也能開課：30 年國文老師退休後的畫畫第二人生",
+          takeaway: "打破「一定要科班或很年輕才行」的迷思，分享退休後如何靠禪繞畫找回平靜，並一步步走上分享與教學的舞台。"
+        },
+        {
+          slug: "livwan",
+          shortName: "Liv",
+          guest: "Liv · 繪本插畫家",
+          headline: "從爆肝餐飲業到出版 70 本書：用生意頭腦經營插畫品牌",
+          takeaway: "靠畫畫養活全家的真實經驗——不把創作當純興趣，而是結合國際出版市場需求與穩定產出，累積出 70 本作品。"
+        }
+      ]
+    },
+    {
+      id: "business",
+      tabLabel: "品牌心法",
+      fullLabel: "品牌與商業思維",
+      picks: [
+        {
+          slug: "ariya",
+          shortName: "Ariya",
+          guest: "插畫歐妮 Ariya",
+          headline: "不用大爆紅也可以！小創作者靠插畫創業成功的關鍵",
+          takeaway: "破除「要先破十萬粉才能賺錢」的迷思，拆解小創作者如何鎖定精準受眾、看懂商業模式，讓作品真正替自己帶來收入。"
+        },
+        {
+          slug: "mindslow",
+          shortName: "慢熟工作室",
+          guest: "慢熟工作室",
+          headline: "只會畫畫賺不到錢？用「插畫＋商業策略」主動行銷自己",
+          takeaway: "把邏輯、策略與行銷放進設計整合力裡，讓自己不再只是被動等案子，而是能幫客戶解決商業問題的合作夥伴。"
+        },
+        {
+          slug: "waki",
+          shortName: "瓦基",
+          guest: "瓦基 · 閱讀前哨站",
+          headline: "讀美術班被說會餓死？想靠畫畫吃飯，反而更需要善用 AI",
+          takeaway: "從曾經唸美術班的視角聊創作者在 AI 時代的優勢，分享如何用 AI 幫自己處理行政雜事，把寶貴心力留給真正的核心創作。"
+        }
+      ]
+    }
+  ];
 
   const ICONS = {
     video:
@@ -202,6 +335,149 @@
     `;
   }
 
+  function countEpisodesInTheme(list, themeId) {
+    if (themeId === "all") return list.length;
+    return list.filter(function (ep) {
+      const themes = EPISODE_THEMES[ep.slug] || [];
+      return themes.indexOf(themeId) !== -1;
+    }).length;
+  }
+
+  function initTopicBinder(list) {
+    const tabsEl = document.getElementById("binder-tabs");
+    const panelEl = document.getElementById("binder-panel");
+    const liveStatus = document.getElementById("binder-live-status");
+    if (!tabsEl || !panelEl || !list.length) return;
+
+    const total = list.length;
+    const bySlug = new Map(
+      list.map(function (ep, idx) {
+        return [ep.slug, { ep: ep, num: total - idx }];
+      })
+    );
+
+    let activeCatIndex = 0;
+    let activePickIndex = 0;
+
+    function renderTabs() {
+      tabsEl.innerHTML = BINDER_CATEGORIES.map(function (cat, idx) {
+        const selected = idx === activeCatIndex;
+        const count = countEpisodesInTheme(list, cat.id);
+        return `
+          <button
+            type="button"
+            class="binder-tab"
+            role="tab"
+            id="binder-tab-${escapeHtml(cat.id)}"
+            aria-selected="${selected ? "true" : "false"}"
+            aria-controls="binder-panel"
+            tabindex="${selected ? "0" : "-1"}"
+            data-cat-idx="${idx}"
+          >
+            <span>${escapeHtml(cat.tabLabel)}</span>
+            <span class="binder-tab-count">${count} 集</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderPanel(announce) {
+      const cat = BINDER_CATEGORIES[activeCatIndex];
+      const validPicks = cat.picks.filter(function (p) {
+        return bySlug.has(p.slug);
+      });
+      if (!validPicks.length) return;
+      if (activePickIndex >= validPicks.length) activePickIndex = 0;
+
+      const pick = validPicks[activePickIndex];
+      const hit = bySlug.get(pick.slug);
+      const ep = hit.ep;
+      const epNumStr = "EP." + String(hit.num).padStart(2, "0");
+      const catTotal = countEpisodesInTheme(list, cat.id);
+      const coverHref = ep.article || ep.video || "#";
+
+      panelEl.setAttribute("aria-labelledby", "binder-tab-" + cat.id);
+      panelEl.innerHTML = `
+        <article class="binder-main">
+          <div class="binder-copy">
+            <div class="binder-eyebrow-row">
+              <span class="binder-guest">${escapeHtml(pick.guest)}</span>
+              <span class="ep-badge">${escapeHtml(epNumStr)} · ${escapeHtml(formatDate(ep.date))}</span>
+            </div>
+            <h2 class="binder-title">${escapeHtml(pick.headline)}</h2>
+            <p class="binder-takeaway">${escapeHtml(pick.takeaway)}</p>
+          </div>
+          <a class="binder-cover" href="${escapeHtml(coverHref)}" target="_blank" rel="noopener noreferrer" aria-label="前往單集文章：${escapeHtml(ep.title)}">
+            ${buildThumbTag(ep, true)}
+          </a>
+          <div class="binder-actions">
+            ${renderActionBar(ep)}
+          </div>
+        </article>
+        <div class="binder-footer">
+          <div class="binder-more-row" role="group" aria-label="切換「${escapeHtml(cat.fullLabel)}」精選單集">
+            <span class="binder-more-label">本類精選：</span>
+            ${validPicks
+              .map(function (p, i) {
+                const isAct = i === activePickIndex;
+                return `<button type="button" class="binder-pick${isAct ? " is-active" : ""}" data-pick-idx="${i}" aria-pressed="${isAct ? "true" : "false"}">${i + 1}. ${escapeHtml(p.shortName)}</button>`;
+              })
+              .join("")}
+          </div>
+          <a class="binder-more-all" href="./interviews.html?theme=${encodeURIComponent(cat.id)}#all-episodes">
+            看全部 ${catTotal} 集「${escapeHtml(cat.fullLabel)}」→
+          </a>
+        </div>
+      `;
+      attachImageFallbacks(panelEl);
+
+      if (announce && liveStatus) {
+        liveStatus.textContent = "已切換到「" + cat.fullLabel + "」：" + pick.guest + "，" + pick.headline;
+      }
+    }
+
+    tabsEl.addEventListener("click", function (event) {
+      const btn = event.target.closest("button[data-cat-idx]");
+      if (!btn) return;
+      const idx = Number(btn.getAttribute("data-cat-idx"));
+      if (Number.isNaN(idx) || idx === activeCatIndex) return;
+      activeCatIndex = idx;
+      activePickIndex = 0;
+      renderTabs();
+      renderPanel(true);
+    });
+
+    tabsEl.addEventListener("keydown", function (event) {
+      const count = BINDER_CATEGORIES.length;
+      let next = activeCatIndex;
+      if (event.key === "ArrowRight") next = (activeCatIndex + 1) % count;
+      else if (event.key === "ArrowLeft") next = (activeCatIndex - 1 + count) % count;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = count - 1;
+      else return;
+
+      event.preventDefault();
+      activeCatIndex = next;
+      activePickIndex = 0;
+      renderTabs();
+      renderPanel(true);
+      const nextBtn = tabsEl.querySelector(`button[data-cat-idx="${next}"]`);
+      if (nextBtn) nextBtn.focus();
+    });
+
+    panelEl.addEventListener("click", function (event) {
+      const btn = event.target.closest("button[data-pick-idx]");
+      if (!btn) return;
+      const idx = Number(btn.getAttribute("data-pick-idx"));
+      if (Number.isNaN(idx) || idx === activePickIndex) return;
+      activePickIndex = idx;
+      renderPanel(true);
+    });
+
+    renderTabs();
+    renderPanel(false);
+  }
+
   function initMobileMenu() {
     const toggle = document.getElementById("menu-toggle");
     const drawer = document.getElementById("mobile-drawer");
@@ -259,9 +535,11 @@
 
     const featuredMount = document.getElementById("featured-episodes-mount");
     if (featuredMount && total > 0) {
-      const bySlug = new Map(list.map(function (ep, idx) {
-        return [ep.slug, { ep: ep, num: total - idx }];
-      }));
+      const bySlug = new Map(
+        list.map(function (ep, idx) {
+          return [ep.slug, { ep: ep, num: total - idx }];
+        })
+      );
 
       const cardsHtml = FEATURED_SPEC.map(function (item) {
         const hit = bySlug.get(item.slug);
@@ -298,10 +576,19 @@
       };
     });
 
+    const validThemeIds = new Set(THEME_DEFINITIONS.map(function (t) { return t.id; }));
+    let initialTheme = "all";
+    try {
+      const paramTheme = new URLSearchParams(window.location.search).get("theme");
+      if (paramTheme && validThemeIds.has(paramTheme)) {
+        initialTheme = paramTheme;
+      }
+    } catch (e) {}
+
     const INITIAL_BATCH = 12;
-    let activeTheme = "all";
+    let activeTheme = initialTheme;
     let query = "";
-    let showAll = false;
+    let showAll = initialTheme !== "all";
 
     function countForTheme(themeId) {
       if (themeId === "all") return numberedList.length;
@@ -458,6 +745,7 @@
     initMobileMenu();
     initPortraitFallbacks();
     const list = typeof episodes !== "undefined" && Array.isArray(episodes) ? episodes : [];
+    initTopicBinder(list);
     initSharedEpisodeMounts(list);
     initCatalog(list);
   });

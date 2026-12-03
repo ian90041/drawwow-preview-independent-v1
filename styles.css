@@ -2115,6 +2115,10 @@ section[id] {
   gap: 6px;
 }
 
+.partner-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .partner-mark {
   display: inline-flex;
   align-items: center;
@@ -2616,6 +2620,10 @@ section[id] {
   .partner-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 16px;
+  }
+
+  .partner-card:last-child:nth-child(odd) {
+    grid-column: auto;
   }
 
   .media-grid {

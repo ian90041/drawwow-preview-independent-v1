@@ -1941,13 +1941,28 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 8px;
   background-color: var(--bg-paper);
   border: 1.5px dashed var(--ink-dark);
+  box-shadow: 2px 2px 0 rgba(89, 58, 55, 0.25);
   font-size: 0.8125rem;
   font-weight: 700;
   color: var(--ink-dark);
+  transition: transform 130ms var(--ease), box-shadow 130ms var(--ease), background-color 130ms var(--ease), border-style 130ms var(--ease);
+}
+
+a.owner-fact:hover,
+a.owner-fact:focus-visible {
+  background-color: var(--bg-sand);
+  border-style: solid;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink-dark);
+}
+
+.owner-fact-arrow {
+  color: var(--ink-warm-readable);
+  font-weight: 900;
 }
 
 /* Beginner Card on Sand Band */
@@ -2056,13 +2071,21 @@ section[id] {
 .owner-trust-pill {
   display: inline-flex;
   align-items: center;
-  padding: 3px 10px;
+  padding: 4px 10px;
   border-radius: 7px;
   background-color: var(--bg-paper);
   border: 1.5px solid rgba(89, 58, 55, 0.45);
   font-size: 0.78125rem;
   font-weight: 700;
   color: var(--ink-dark);
+  transition: background-color 130ms var(--ease), border-color 130ms var(--ease), transform 130ms var(--ease);
+}
+
+a.owner-trust-pill:hover,
+a.owner-trust-pill:focus-visible {
+  background-color: var(--bg-sand);
+  border-color: var(--ink-dark);
+  transform: translateY(-1px);
 }
 
 .about-jump-rail {

@@ -741,6 +741,14 @@ section[id] {
   color: var(--ink-warm-readable);
 }
 
+.band-sand .binder-tab:not([aria-selected="true"]) {
+  background-color: #E5D4B6;
+}
+
+.band-sand .binder-tab:hover:not([aria-selected="true"]) {
+  background-color: #EFE3CE;
+}
+
 .binder-tab[aria-selected="true"] {
   background-color: var(--bg-card);
   color: var(--ink-warm);
@@ -1820,6 +1828,148 @@ section[id] {
 }
 
 /* ==========================================================================
+   Hero's Journey Story Sections: Problem Resonance & Guide (Ian) Intro
+   ========================================================================== */
+
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.problem-card {
+  background-color: var(--bg-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card-sm);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.problem-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--bg-sand);
+  border: 2px solid var(--ink-dark);
+  box-shadow: 2px 2px 0 var(--ink-dark);
+  color: var(--ink-warm-readable);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.problem-title {
+  font-size: 1.06rem;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--ink-dark);
+}
+
+.problem-copy {
+  font-size: 0.9125rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.problem-bridge {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 0.96875rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+}
+
+/* Guide (Site Owner Ian) Card */
+.guide-owner-card {
+  background-color: var(--bg-card);
+  border: var(--border-ink-thick);
+  border-radius: var(--radius-lg);
+  box-shadow: 5px 6px 0 var(--ink-dark);
+  padding: 24px 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+  align-items: center;
+}
+
+.owner-portrait-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.owner-caption {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background-color: var(--bg-sand);
+  border: 1.5px solid var(--ink-dark);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+}
+
+.owner-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.owner-copy {
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--ink-dark);
+}
+
+.owner-copy-muted {
+  color: var(--ink-muted);
+}
+
+.owner-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.owner-fact {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  background-color: var(--bg-paper);
+  border: 1.5px dashed var(--ink-dark);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+/* Beginner Card on Sand Band */
+.band-sand .beginner-frame {
+  background-color: var(--bg-card);
+}
+
+/* Compact Bullet Journal Companion Strip */
+.bujo-strip {
+  margin-top: 22px;
+  background-color: var(--bg-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card-sm);
+  padding: 22px 20px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: center;
+}
+
+/* ==========================================================================
    Site Footer
    ========================================================================== */
 
@@ -2001,10 +2151,22 @@ section[id] {
     gap: 32px;
   }
 
-  .about-hero-card {
+  .about-hero-card,
+  .guide-owner-card {
     grid-template-columns: 260px minmax(0, 1fr);
     padding: 34px 36px;
     gap: 34px;
+  }
+
+  .problem-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .bujo-strip {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 26px 32px;
+    gap: 28px;
   }
 
   .about-portrait-frame {

@@ -265,8 +265,8 @@
       </div>
     </section>
 
-    <!-- 3. 受訪談／上節目紀錄（瓦基專訪置頂） -->
-    <section class="band band-paper" id="media-appearances" aria-labelledby="media-heading">
+    <!-- 3. 受訪談／上節目紀錄（瓦基專訪置頂；手機橫向滑動卡片、桌面 3 欄） -->
+    <section class="band band-paper band-swipe-host" id="media-appearances" aria-labelledby="media-heading">
       <div class="container">
         <div class="section-head section-head-center">
           <span class="section-kicker">伊恩受訪談 · 上節目</span>
@@ -274,7 +274,16 @@
           <p class="section-desc">如果你是第一次認識我，很適合先挑一集對談，聽聽我怎麼從上班族走到全職創作者。</p>
         </div>
 
-        <div class="media-grid">
+        <div class="swipe-hint" aria-label="左右滑動操作提示">
+          <span>← 左右滑動看全部 6 檔</span>
+          <div class="swipe-hint-controls">
+            <span class="swipe-counter" data-swipe-counter="media-rail">1 / 6</span>
+            <button type="button" class="swipe-nav-btn" data-swipe-prev="media-rail" aria-label="上一檔節目">‹</button>
+            <button type="button" class="swipe-nav-btn" data-swipe-next="media-rail" aria-label="下一檔節目">›</button>
+          </div>
+        </div>
+
+        <div class="media-grid" id="media-rail" data-swipe-rail="media-rail">
           <article class="media-card">
             <div class="media-head">
               <span class="media-show">下一本讀什麼 · 瓦基</span>
@@ -358,7 +367,7 @@
       </div>
     </section>
 
-    <!-- 4. 演講與授課經驗（含高雄醫學大學、健行科技大學、卡內基、政府單位、世新、91APP、PPA） -->
+    <!-- 4. 演講與授課經驗（手機預設收合前 4 筆、可一鍵展開全部 7 筆） -->
     <section class="band band-sand" id="speaking" aria-labelledby="speaking-heading">
       <div class="container">
         <div class="section-head section-head-center">
@@ -367,7 +376,7 @@
           <p class="section-desc">主要分享「數位子彈筆記與知識系統」、「跨領域職涯轉職」以及「創作者自媒體經營」。</p>
         </div>
 
-        <div class="speaking-list">
+        <div class="speaking-list" id="speaking-list">
           <article class="speaking-card">
             <div class="speaking-meta">
               <span class="speaking-date">高雄醫學大學</span>
@@ -415,7 +424,7 @@
             </div>
           </article>
 
-          <article class="speaking-card">
+          <article class="speaking-card is-extra">
             <div class="speaking-meta">
               <span class="speaking-date">2025.04</span>
               <span class="speaking-kind">校園專題演講</span>
@@ -429,7 +438,7 @@
             </div>
           </article>
 
-          <article class="speaking-card">
+          <article class="speaking-card is-extra">
             <div class="speaking-meta">
               <span class="speaking-date">2024.10</span>
               <span class="speaking-kind">企業內部演講</span>
@@ -444,7 +453,7 @@
             </div>
           </article>
 
-          <article class="speaking-card">
+          <article class="speaking-card is-extra">
             <div class="speaking-meta">
               <span class="speaking-date">持續合作</span>
               <span class="speaking-kind">線上課程 · PPA</span>
@@ -459,6 +468,18 @@
           </article>
         </div>
 
+        <div class="speaking-toggle-wrap">
+          <button
+            type="button"
+            class="btn btn-ink btn-sm"
+            data-expand-target="speaking-list"
+            data-label-collapsed="展開全部 7 筆演講經歷 ↓"
+            data-label-expanded="收合部分演講經歷 ↑"
+            aria-expanded="false"
+            aria-controls="speaking-list"
+          >展開全部 7 筆演講經歷 ↓</button>
+        </div>
+
         <div class="speaking-cta-bar">
           <p class="speaking-cta-copy">想邀請伊恩到企業、學校、機關或社群分享「數位子彈筆記」、「跨領域職涯」或「創作者自媒體經營」？</p>
           <a class="btn btn-sketch btn-sm" href="https://drawwow.com/contact/" target="_blank" rel="noopener noreferrer">洽談演講與授課邀約 →</a>
@@ -466,8 +487,8 @@
       </div>
     </section>
 
-    <!-- 5. YouTube 頻道區塊（瓦基專訪置頂） -->
-    <section class="band band-paper" id="youtube" aria-labelledby="youtube-heading">
+    <!-- 5. YouTube 頻道區塊（瓦基專訪置頂；手機橫向滑動卡片、桌面 3 欄） -->
+    <section class="band band-paper band-swipe-host" id="youtube" aria-labelledby="youtube-heading">
       <div class="container">
         <div class="section-head section-head-center">
           <span class="section-kicker">YouTube 頻道 · @Drawwow-ian</span>
@@ -475,10 +496,19 @@
           <p class="section-desc">頻道固定更新《畫畫可以當飯吃》創作者深度專訪、自學畫畫教學，以及數位子彈筆記操作示範。</p>
         </div>
 
-        <div class="yt-grid">
+        <div class="swipe-hint" aria-label="左右滑動操作提示">
+          <span>← 左右滑動看精選影片</span>
+          <div class="swipe-hint-controls">
+            <span class="swipe-counter" data-swipe-counter="yt-rail">1 / 3</span>
+            <button type="button" class="swipe-nav-btn" data-swipe-prev="yt-rail" aria-label="上一支影片">‹</button>
+            <button type="button" class="swipe-nav-btn" data-swipe-next="yt-rail" aria-label="下一支影片">›</button>
+          </div>
+        </div>
+
+        <div class="yt-grid" id="yt-rail" data-swipe-rail="yt-rail">
           <a class="yt-card" href="https://youtu.be/WbBYFyCuweM" target="_blank" rel="noopener noreferrer">
             <div class="yt-thumb">
-              <img src="https://i.ytimg.com/vi/WbBYFyCuweM/hqdefault.jpg" alt="瓦基訪談伊恩《子彈思考整理術》影片縮圖" width="480" height="270" loading="lazy" decoding="async">
+              <img src="https://i.ytimg.com/vi/WbBYFyCuweM/hqdefault.jpg" alt="瓦基訪談伊恩《子彈思考整理術》影片縮圖" width="480" height="270" loading="eager" decoding="async">
               <span class="yt-play-badge">▶ 觀看影片</span>
             </div>
             <div class="yt-body">
@@ -489,7 +519,7 @@
 
           <a class="yt-card" href="https://www.youtube.com/watch?v=S7lihm5wzLw" target="_blank" rel="noopener noreferrer">
             <div class="yt-thumb">
-              <img src="https://i.ytimg.com/vi/S7lihm5wzLw/hqdefault.jpg" alt="從上班族到全職創作者！伊恩上《電扶梯走左邊》Jacky 節目影片縮圖" width="480" height="270" loading="lazy" decoding="async">
+              <img src="https://i.ytimg.com/vi/S7lihm5wzLw/hqdefault.jpg" alt="從上班族到全職創作者！伊恩上《電扶梯走左邊》Jacky 節目影片縮圖" width="480" height="270" loading="eager" decoding="async">
               <span class="yt-play-badge">▶ 觀看影片</span>
             </div>
             <div class="yt-body">
@@ -500,7 +530,7 @@
 
           <a class="yt-card" href="https://youtu.be/c0_BtVGDkSk" target="_blank" rel="noopener noreferrer">
             <div class="yt-thumb">
-              <img src="https://i.ytimg.com/vi/c0_BtVGDkSk/hqdefault.jpg" alt="斜槓先修班 Joanne 訪談伊恩影片縮圖" width="480" height="270" loading="lazy" decoding="async">
+              <img src="https://i.ytimg.com/vi/c0_BtVGDkSk/hqdefault.jpg" alt="斜槓先修班 Joanne 訪談伊恩影片縮圖" width="480" height="270" loading="eager" decoding="async">
               <span class="yt-play-badge">▶ 觀看影片</span>
             </div>
             <div class="yt-body">
@@ -641,7 +671,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 畫畫可以當飯吃（原畫WOW！）· drawwow.com</span>
-        <span>獨立設計預覽 · preview/independent-v1（速寫課風格 v1.5）</span>
+        <span>獨立設計預覽 · preview/independent-v1（速寫課風格 v1.6）</span>
       </div>
     </div>
   </footer>

@@ -741,9 +741,86 @@
     });
   }
 
+  function initSwipeCarousels() {
+    document.querySelectorAll("[data-swipe-rail]").forEach(function (rail) {
+      var id = rail.getAttribute("data-swipe-rail");
+      var cards = Array.prototype.slice.call(rail.children);
+      var total = cards.length;
+      if (!total) return;
+
+      var counter = document.querySelector('[data-swipe-counter="' + id + '"]');
+      var prevBtn = document.querySelector('[data-swipe-prev="' + id + '"]');
+      var nextBtn = document.querySelector('[data-swipe-next="' + id + '"]');
+
+      function getCurrentIndex() {
+        var first = cards[0];
+        if (!first) return 0;
+        var style = window.getComputedStyle(rail);
+        var gap = parseFloat(style.columnGap || style.gap) || 12;
+        var step = first.getBoundingClientRect().width + gap;
+        if (step <= 0) return 0;
+        var idx = Math.round(rail.scrollLeft / step);
+        return Math.max(0, Math.min(total - 1, idx));
+      }
+
+      function updateCounter() {
+        if (counter) {
+          counter.textContent = (getCurrentIndex() + 1) + " / " + total;
+        }
+      }
+
+      function scrollByStep(delta) {
+        var nextIdx = Math.max(0, Math.min(total - 1, getCurrentIndex() + delta));
+        var target = cards[nextIdx];
+        if (target) {
+          var style = window.getComputedStyle(rail);
+          var padLeft = parseFloat(style.paddingLeft) || 0;
+          rail.scrollTo({ left: Math.max(0, target.offsetLeft - padLeft), behavior: "smooth" });
+        }
+      }
+
+      var rafId = 0;
+      rail.addEventListener("scroll", function () {
+        if (rafId) return;
+        rafId = window.requestAnimationFrame(function () {
+          rafId = 0;
+          updateCounter();
+        });
+      }, { passive: true });
+
+      if (prevBtn) {
+        prevBtn.addEventListener("click", function () { scrollByStep(-1); });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", function () { scrollByStep(1); });
+      }
+
+      updateCounter();
+    });
+  }
+
+  function initExpandableLists() {
+    document.querySelectorAll("[data-expand-target]").forEach(function (btn) {
+      var targetId = btn.getAttribute("data-expand-target");
+      var listEl = targetId ? document.getElementById(targetId) : null;
+      if (!listEl) return;
+
+      var collapsedText = btn.getAttribute("data-label-collapsed") || "展開全部 ↓";
+      var expandedText = btn.getAttribute("data-label-expanded") || "收合 ↑";
+
+      btn.addEventListener("click", function () {
+        var expanded = listEl.classList.toggle("is-expanded");
+        btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+        btn.textContent = expanded ? expandedText : collapsedText;
+      });
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initMobileMenu();
     initPortraitFallbacks();
+    initSwipeCarousels();
+    initExpandableLists();
     const list = typeof episodes !== "undefined" && Array.isArray(episodes) ? episodes : [];
     initTopicBinder(list);
     initSharedEpisodeMounts(list);

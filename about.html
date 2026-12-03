@@ -124,7 +124,7 @@
   </div>
 
   <main id="main-content">
-    <!-- 1. About Hero Card（含伊恩形象照與已確認舊名故事） -->
+    <!-- 1. About Hero Card（伊恩形象照、舊名故事與快速跳轉） -->
     <section class="band band-paper" style="padding-top: 34px;">
       <div class="container">
         <nav class="breadcrumb" aria-label="頁面位置" style="justify-content: flex-start;">
@@ -142,99 +142,394 @@
             <span class="section-kicker">嗨！我是伊恩 Ian</span>
             <h1 class="page-title" style="margin-top: 6px;">從「畫WOW！」到<span class="hl">畫畫可以當飯吃</span></h1>
             <p class="pillar-copy" style="margin-top: 12px; color: var(--ink-dark); font-weight: 500;">
-              我一開始用「畫WOW！」這個名字分享自學畫畫的經驗。後來，我開始訪問靠創作工作的人，想一起弄懂畫畫怎麼走進生活，也能成為一份工作。現在，這個網站叫「畫畫可以當飯吃」。
+              我一開始用「畫WOW！」這個名字分享自學畫畫與子彈筆記的經驗。後來，我開始訪問靠創作工作的人，想一起弄懂畫畫怎麼走進生活，也能成為一份真正養活自己的工作。現在，這個網站叫「畫畫可以當飯吃」。
             </p>
-            <div class="pillar-links" style="margin-top: 20px;">
+            <div class="pillar-links" style="margin-top: 18px;">
               <a class="btn btn-sketch btn-sm" href="https://drawwow.com/eat-my-art/" target="_blank" rel="noopener noreferrer">讀〈節目創立初衷〉↗</a>
               <a class="btn btn-ink btn-sm" href="https://drawwow.com/bio/" target="_blank" rel="noopener noreferrer">開啟社群傳送門 ↗</a>
             </div>
+            <nav class="about-jump-rail" aria-label="本頁區塊快速跳轉">
+              <a class="about-jump-pill" href="#partners">合作與授課單位</a>
+              <a class="about-jump-pill" href="#media-appearances">受訪談／上節目</a>
+              <a class="about-jump-pill" href="#speaking">演講與授課經驗</a>
+              <a class="about-jump-pill" href="#youtube">YouTube 頻道</a>
+              <a class="about-jump-pill" href="#services">我的服務</a>
+            </nav>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. 我在這個網站分享的三件事 -->
-    <section class="band band-sand" aria-labelledby="what-i-do-heading">
+    <!-- 2. 合作 / 授課單位 LOGO 牆（對應 Heptabase「關於伊恩頁面」） -->
+    <section class="band band-sand" id="partners" aria-labelledby="partners-heading">
       <div class="container">
         <div class="section-head section-head-center">
-          <span class="section-kicker">網站三大主軸</span>
-          <h2 class="section-title" id="what-i-do-heading">我在這裡長期分享的<span class="hl">三件事</span></h2>
+          <span class="section-kicker">合作、受訪與授課單位</span>
+          <h2 class="section-title" id="partners-heading">曾合作與受邀分享的<span class="hl">單位與節目</span></h2>
+          <p class="section-desc">從 Podcast 深度對談、企業內訓、大專院校到線上課程平台，分享創作經營與數位子彈筆記。</p>
         </div>
 
-        <div class="step-grid">
-          <article class="step-card">
-            <span class="step-tag">01 · 創作者訪談</span>
-            <h3 class="step-title">《畫畫可以當飯吃》</h3>
-            <p class="step-desc">邀請插畫家、設計師、動畫師、老師與品牌主理人，拆解第一個案子、報價、轉職與產品化的真實過程。</p>
+        <div class="partner-grid" aria-label="合作與授課單位列表">
+          <article class="partner-card">
+            <span class="partner-mark">PODCAST</span>
+            <h3 class="partner-name">閱讀前哨站</h3>
+            <p class="partner-role">瓦基專訪・子彈思考整理術</p>
+          </article>
+
+          <article class="partner-card">
+            <span class="partner-mark">PODCAST</span>
+            <h3 class="partner-name">斜槓先修班</h3>
+            <p class="partner-role">二度受訪・全職自媒體與斜槓管理</p>
+          </article>
+
+          <article class="partner-card">
+            <span class="partner-mark">企業內訓</span>
+            <h3 class="partner-name">91APP</h3>
+            <p class="partner-role">受邀分享數位子彈筆記實戰</p>
+          </article>
+
+          <article class="partner-card">
+            <span class="partner-mark">校園演講</span>
+            <h3 class="partner-name">世新大學</h3>
+            <p class="partner-role">在職專班數位筆記與 AI 分享</p>
+          </article>
+
+          <article class="partner-card">
+            <span class="partner-mark">機關授課</span>
+            <h3 class="partner-name">政府單位</h3>
+            <p class="partner-role">數位子彈筆記工作坊授課</p>
+          </article>
+
+          <article class="partner-card">
+            <span class="partner-mark">線上課程</span>
+            <h3 class="partner-name">PPA</h3>
+            <p class="partner-role">PressPlay Academy 課程合作</p>
+          </article>
+        </div>
+
+        <p class="partner-note">※ 目前以速寫本徽章排版呈現，待確認版型後可直接替換各單位官方授權 LOGO 圖檔。</p>
+      </div>
+    </section>
+
+    <!-- 3. 受訪談／上節目紀錄（來源：Heptabase「伊恩 Ian」卡片＋最新電扶梯走左邊專訪） -->
+    <section class="band band-paper" id="media-appearances" aria-labelledby="media-heading">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <span class="section-kicker">伊恩受訪談 · 上節目</span>
+          <h2 class="section-title" id="media-heading">在不同節目裡，聊創作、<span class="hl">自媒體與子彈筆記</span></h2>
+          <p class="section-desc">如果你是第一次認識我，很適合先挑一集對談，聽聽我怎麼從上班族走到全職創作者。</p>
+        </div>
+
+        <div class="media-grid">
+          <article class="media-card">
+            <div class="media-head">
+              <span class="media-show">電扶梯走左邊 · Jacky</span>
+              <time class="media-date" datetime="2026-08-07">2026.08</time>
+            </div>
+            <h3 class="media-title">從上班族到全職創作者！做對選擇比能力更重要</h3>
+            <p class="media-desc">完整聊我從斜槓寫部落格、離職轉型全職創作，到如何用子彈筆記穩定生活與工作的轉折。</p>
+            <div class="media-actions">
+              <a class="media-action-btn is-primary" href="https://www.youtube.com/watch?v=S7lihm5wzLw" target="_blank" rel="noopener noreferrer">看影片 ↗</a>
+              <a class="media-action-btn" href="https://podcasts.apple.com/tw/podcast/id1888904161?i=1000779156351" target="_blank" rel="noopener noreferrer">聽 Podcast ↗</a>
+              <a class="media-action-btn" href="https://drawwow.com/ian-jacky/" target="_blank" rel="noopener noreferrer">讀文章 ↗</a>
+            </div>
+          </article>
+
+          <article class="media-card">
+            <div class="media-head">
+              <span class="media-show">斜槓先修班 · Joanne</span>
+              <time class="media-date" datetime="2025-07-18">2025.07</time>
+            </div>
+            <h3 class="media-title">用數位子彈筆記管理斜槓：《斜槓先修班》訪談伊恩</h3>
+            <p class="media-desc">二度上 Joanne 節目，拆解下班時間有限的斜槓族如何用數位子彈筆記抓回專注力與節奏。</p>
+            <div class="media-actions">
+              <a class="media-action-btn is-primary" href="https://youtu.be/c0_BtVGDkSk" target="_blank" rel="noopener noreferrer">看影片 ↗</a>
+              <a class="media-action-btn" href="https://drawwow.com/joanne2/" target="_blank" rel="noopener noreferrer">讀文章 ↗</a>
+            </div>
+          </article>
+
+          <article class="media-card">
+            <div class="media-head">
+              <span class="media-show">閱讀前哨站 · 瓦基</span>
+              <time class="media-date" datetime="2025-07-11">2025.07</time>
+            </div>
+            <h3 class="media-title">透過數位子彈筆記改變人生：瓦基訪談伊恩《子彈思考整理術》</h3>
+            <p class="media-desc">與瓦基深度對談，分享我如何把傳統手寫子彈筆記遷移到 Heptabase，建立每天用得起來的數位系統。</p>
+            <div class="media-actions">
+              <a class="media-action-btn is-primary" href="https://youtu.be/WbBYFyCuweM" target="_blank" rel="noopener noreferrer">看影片 ↗</a>
+              <a class="media-action-btn" href="https://drawwow.com/waki-bujo/" target="_blank" rel="noopener noreferrer">讀精華文章 ↗</a>
+            </div>
+          </article>
+
+          <article class="media-card">
+            <div class="media-head">
+              <span class="media-show">閱讀筆耕 · Leo</span>
+              <time class="media-date" datetime="2024-11-22">2024.11</time>
+            </div>
+            <h3 class="media-title">伊恩上節目！創作者的自媒體經營心法</h3>
+            <p class="media-desc">聊創作者如何從零累積內容資產、挑選適合自己的平台，以及在創作與商業之間取得平衡。</p>
+            <div class="media-actions">
+              <a class="media-action-btn is-primary" href="https://drawwow.com/leo/" target="_blank" rel="noopener noreferrer">讀專訪文章 ↗</a>
+            </div>
+          </article>
+
+          <article class="media-card">
+            <div class="media-head">
+              <span class="media-show">ACG 事務所</span>
+              <time class="media-date" datetime="2024-09-20">2024.09</time>
+            </div>
+            <h3 class="media-title">創作者必看：畫家如何行銷自己？《ACG 事務所》採訪</h3>
+            <p class="media-desc">針對繪師與圖像創作者分享個人網站、SEO、電子報與作品曝光的實際操作心法。</p>
+            <div class="media-actions">
+              <a class="media-action-btn is-primary" href="https://drawwow.com/acg/" target="_blank" rel="noopener noreferrer">讀專訪文章 ↗</a>
+            </div>
+          </article>
+
+          <article class="media-card">
+            <div class="media-head">
+              <span class="media-show">斜槓先修班</span>
+              <time class="media-date" datetime="2023-10-27">2023.10</time>
+            </div>
+            <h3 class="media-title">從斜槓到全職經營自媒體的 10 個重點</h3>
+            <p class="media-desc">回顧剛踏出全職創業那段時間最真實的踩坑經驗，整理成給斜槓人的 10 個行動重點。</p>
+            <div class="media-actions">
+              <a class="media-action-btn is-primary" href="https://drawwow.com/ian-interview/" target="_blank" rel="noopener noreferrer">讀專訪文章 ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="section-foot-cta">
+          <a class="btn btn-ink btn-sm" href="./interviews.html">逛伊恩主持的 36 集訪談總覽 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 演講與授課經驗（對應 Heptabase「演講經驗／演講區塊」） -->
+    <section class="band band-sand" id="speaking" aria-labelledby="speaking-heading">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <span class="section-kicker">演講與工作坊經歷</span>
+          <h2 class="section-title" id="speaking-heading">走進企業、大學與機關的<span class="hl">實戰分享</span></h2>
+          <p class="section-desc">主要分享「數位子彈筆記實戰」、「個人知識與 AI 工作流」以及「創作者自媒體經營」。</p>
+        </div>
+
+        <div class="speaking-list">
+          <article class="speaking-card">
+            <div class="speaking-meta">
+              <span class="speaking-date">2025.09</span>
+              <span class="speaking-kind">政府單位授課</span>
+            </div>
+            <div class="speaking-body">
+              <h3 class="speaking-title">政府單位：數位子彈筆記實戰授課</h3>
+              <p class="speaking-desc">受邀為機關團隊介紹如何用子彈筆記整理繁雜任務、建立回顧節奏，把每天的工作拆解成可安心推進的清單。</p>
+              <div class="speaking-links">
+                <a class="text-link" href="https://drawwow.com/newsletter-2025-9-26/" target="_blank" rel="noopener noreferrer">看當期電子報紀錄 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="speaking-card">
+            <div class="speaking-meta">
+              <span class="speaking-date">2025.04</span>
+              <span class="speaking-kind">校園專題演講</span>
+            </div>
+            <div class="speaking-body">
+              <h3 class="speaking-title">世新大學：「數位筆記：生活、工作與研究上的好幫手」</h3>
+              <p class="speaking-desc">面向在職專班學員，實戰示範 Heptabase、Notion、Obsidian 搭配 AI 的筆記與研究工作流，解決邊工作邊進修的資料整理痛點。</p>
+              <div class="speaking-links">
+                <a class="text-link" href="https://drawwow.com/newsletter-2024-04-18/" target="_blank" rel="noopener noreferrer">看當期電子報紀錄 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="speaking-card">
+            <div class="speaking-meta">
+              <span class="speaking-date">2024.10</span>
+              <span class="speaking-kind">企業內部演講</span>
+            </div>
+            <div class="speaking-body">
+              <h3 class="speaking-title">91APP 企業分享：用數位子彈筆記規劃工作與理想生活</h3>
+              <p class="speaking-desc">受邀到 91APP 分享 Heptabase 數位子彈筆記用法，並公開如何用一張專案卡串連分享前、中、後與現場 Demo 流程。</p>
+              <div class="speaking-links">
+                <a class="text-link" href="https://drawwow.com/91app/" target="_blank" rel="noopener noreferrer">讀完整演講實記 ↗</a>
+                <a class="text-link" href="https://youtube.com/shorts/FIa0se0IV7c" target="_blank" rel="noopener noreferrer">看現場 Shorts ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="speaking-card">
+            <div class="speaking-meta">
+              <span class="speaking-date">持續合作</span>
+              <span class="speaking-kind">線上課程 · PPA</span>
+            </div>
+            <div class="speaking-body">
+              <h3 class="speaking-title">PressPlay Academy（PPA）：《Heptabase 數位子彈筆記》線上課程與工作坊</h3>
+              <p class="speaking-desc">與 PPA 平台合作規劃完整系統化課程與工作坊，帶學員從 0 到 1 打造自己的數位大腦與日常回顧系統。</p>
+              <div class="speaking-links">
+                <a class="text-link" href="https://drawwow.com/bullet-journal/" target="_blank" rel="noopener noreferrer">前往子彈筆記中心 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="speaking-card">
+            <div class="speaking-meta">
+              <span class="speaking-date">2026</span>
+              <span class="speaking-kind">大學演講・線下活動</span>
+            </div>
+            <div class="speaking-body">
+              <h3 class="speaking-title">校園專題演講、簽書活動與創作社群交流</h3>
+              <p class="speaking-desc">持續受邀走進大專院校與線下交流活動，分享自媒體經營、繪畫與知識筆記方法。</p>
+              <div class="speaking-links">
+                <a class="text-link" href="https://drawwow.com/newsletter-2026-04-18/" target="_blank" rel="noopener noreferrer">看 2026 活動紀錄 ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="speaking-cta-bar">
+          <p class="speaking-cta-copy">想邀請伊恩到企業、學校、機關或社群分享「數位子彈筆記」或「創作者自媒體經營」？</p>
+          <a class="btn btn-sketch btn-sm" href="https://drawwow.com/contact/" target="_blank" rel="noopener noreferrer">洽談演講與授課邀約 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. YouTube 頻道區塊（對應 Heptabase「YOUTUBE」） -->
+    <section class="band band-paper" id="youtube" aria-labelledby="youtube-heading">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <span class="section-kicker">YouTube 頻道 · @Drawwow-ian</span>
+          <h2 class="section-title" id="youtube-heading">在 YouTube 上，用影像看<span class="hl">創作訪談與筆記實戰</span></h2>
+          <p class="section-desc">頻道固定更新《畫畫可以當飯吃》創作者深度專訪、自學畫畫教學，以及數位子彈筆記操作示範。</p>
+        </div>
+
+        <div class="yt-grid">
+          <a class="yt-card" href="https://www.youtube.com/watch?v=S7lihm5wzLw" target="_blank" rel="noopener noreferrer">
+            <div class="yt-thumb">
+              <img src="https://i.ytimg.com/vi/S7lihm5wzLw/hqdefault.jpg" alt="從上班族到全職創作者！伊恩上《電扶梯走左邊》Jacky 節目影片縮圖" width="480" height="270" loading="lazy" decoding="async">
+              <span class="yt-play-badge">▶ 觀看影片</span>
+            </div>
+            <div class="yt-body">
+              <span class="yt-tag">受訪精選 · 電扶梯走左邊</span>
+              <h3 class="yt-title">從上班族到全職創作者！做對選擇比能力更重要 ft. Jacky</h3>
+            </div>
+          </a>
+
+          <a class="yt-card" href="https://youtu.be/WbBYFyCuweM" target="_blank" rel="noopener noreferrer">
+            <div class="yt-thumb">
+              <img src="https://i.ytimg.com/vi/WbBYFyCuweM/hqdefault.jpg" alt="瓦基訪談伊恩《子彈思考整理術》影片縮圖" width="480" height="270" loading="lazy" decoding="async">
+              <span class="yt-play-badge">▶ 觀看影片</span>
+            </div>
+            <div class="yt-body">
+              <span class="yt-tag">受訪精選 · 閱讀前哨站</span>
+              <h3 class="yt-title">瓦基訪談伊恩《子彈思考整理術》：用數位子彈筆記改變人生</h3>
+            </div>
+          </a>
+
+          <a class="yt-card" href="https://youtu.be/c0_BtVGDkSk" target="_blank" rel="noopener noreferrer">
+            <div class="yt-thumb">
+              <img src="https://i.ytimg.com/vi/c0_BtVGDkSk/hqdefault.jpg" alt="斜槓先修班 Joanne 訪談伊恩影片縮圖" width="480" height="270" loading="lazy" decoding="async">
+              <span class="yt-play-badge">▶ 觀看影片</span>
+            </div>
+            <div class="yt-body">
+              <span class="yt-tag">受訪精選 · 斜槓先修班</span>
+              <h3 class="yt-title">Joanne 訪談伊恩：用數位子彈筆記管理斜槓人生</h3>
+            </div>
+          </a>
+        </div>
+
+        <div class="section-foot-cta">
+          <a class="btn btn-sketch btn-sm" href="https://www.youtube.com/@Drawwow-ian" target="_blank" rel="noopener noreferrer">前往伊恩 YouTube 頻道 ↗</a>
+          <a class="btn btn-ink btn-sm" href="./interviews.html">看全部 36 集創作者訪談 →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 我的服務區塊（對應 Heptabase「服務區塊 → 我的服務頁面」與「伊恩的服務／聯絡方式」） -->
+    <section class="band band-sand" id="services" aria-labelledby="services-heading">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <span class="section-kicker">我的服務與合作項目</span>
+          <h2 class="section-title" id="services-heading">除了免費文章與節目，我也能這樣<span class="hl">幫上你的忙</span></h2>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="step-tag">01 · 自學畫畫陪跑</span>
+            <h3 class="step-title">速寫陪跑班 &amp; 人物速寫班</h3>
+            <p class="step-desc">給零基礎或想養成穩定畫畫習慣的你，用結構化練習與陪跑節奏，輕鬆跨出空白速寫本的第一筆。</p>
             <div class="step-links">
-              <a class="step-item-link" href="./interviews.html">
-                <span>逛全部 36 集訪談總覽</span>
-                <span aria-hidden="true">→</span>
+              <a class="step-item-link" href="https://drawwow.com/sketch-course/" target="_blank" rel="noopener noreferrer">
+                <span>了解速寫陪跑班</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="step-item-link" href="https://drawwow.com/figure-sketching/" target="_blank" rel="noopener noreferrer">
+                <span>了解人物速寫陪跑班</span>
+                <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
 
-          <article class="step-card">
-            <span class="step-tag">02 · 自學畫畫</span>
-            <h3 class="step-title">陪零基礎跨出第一筆</h3>
-            <p class="step-desc">把我自己走過的自學撞牆期整理成白話教學、免費練習模板與 6 週速寫陪跑班，讓每個人都能享受畫畫。</p>
+          <article class="service-card">
+            <span class="step-tag">02 · 數位子彈筆記</span>
+            <h3 class="step-title">免費入門課 &amp; Heptabase 系統</h3>
+            <p class="step-desc">把手寫子彈筆記升級成可搜尋、可回顧的數位系統，幫斜槓族與創作者告別混亂焦慮、穩定完成目標。</p>
             <div class="step-links">
-              <a class="step-item-link" href="./drawing.html">
-                <span>看自學畫畫入門路線</span>
-                <span aria-hidden="true">→</span>
+              <a class="step-item-link" href="https://drawwow.com/bujo-course/" target="_blank" rel="noopener noreferrer">
+                <span>領取數位子彈筆記免費入門課程</span>
+                <span aria-hidden="true">↗</span>
               </a>
-            </div>
-          </article>
-
-          <article class="step-card">
-            <span class="step-tag">03 · 子彈筆記</span>
-            <h3 class="step-title">把創作與工作排進生活</h3>
-            <p class="step-desc">透過傳統手寫與 Heptabase 數位子彈筆記，幫斜槓與自由創作者告別混亂焦慮，穩定把想做的事完成。</p>
-            <div class="step-links">
               <a class="step-item-link" href="https://drawwow.com/bullet-journal/" target="_blank" rel="noopener noreferrer">
-                <span>探索子彈筆記中心</span>
+                <span>逛子彈筆記完整專區</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="step-tag">03 · 個人品牌與架站</span>
+            <h3 class="step-title">網站設計架設 &amp; 部落格教練</h3>
+            <p class="step-desc">陪創作者與自由工作者建立屬於自己的個人網站基地，透過長期內容累積被看見的機會。</p>
+            <div class="step-links">
+              <a class="step-item-link" href="https://drawwow.com/web-design/" target="_blank" rel="noopener noreferrer">
+                <span>看網站設計與架設服務</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="step-item-link" href="https://drawwow.com/coaching-blog/" target="_blank" rel="noopener noreferrer">
+                <span>看部落格教練課介紹</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="service-card">
+            <span class="step-tag">04 · 演講與商業合作</span>
+            <h3 class="step-title">企業內訓・校園講座・節目合作</h3>
+            <p class="step-desc">歡迎企業、學校與政府單位洽談演講授課，也歡迎推薦《畫畫可以當飯吃》受訪來賓或討論品牌合作。</p>
+            <div class="step-links">
+              <a class="step-item-link" href="https://drawwow.com/contact/" target="_blank" rel="noopener noreferrer">
+                <span>前往與我聯絡表單</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="step-item-link" href="https://drawwow.com/service/" target="_blank" rel="noopener noreferrer">
+                <span>查看完整「我的服務」頁面</span>
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- 3. 合作與聯絡入口 -->
-    <section class="band band-paper" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="section-head section-head-center">
-          <span class="section-kicker">想找伊恩聊聊或合作？</span>
-          <h2 class="section-title" id="contact-heading">合作、受訪與<span class="hl">聯絡方式</span></h2>
-        </div>
-
-        <div class="accordion-list">
-          <details class="sketch-accordion" open>
-            <summary>
-              <span>想推薦來賓、商業合作或演講邀約</span>
-              <span class="accordion-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="accordion-body">
-              歡迎透過 <a class="text-link" href="https://drawwow.com/contact/" target="_blank" rel="noopener noreferrer">與我聯絡頁面 ↗</a> 留下合作主題與聯絡資訊，我也會定期在 <a class="text-link" href="https://drawwow.com/bio/" target="_blank" rel="noopener noreferrer">社群傳送門 ↗</a> 更新最新合作與諮詢窗口。
-            </div>
-          </details>
-
-          <details class="sketch-accordion">
-            <summary>
-              <span>想聽伊恩分享自己從上班族轉全職創作者的故事</span>
-              <span class="accordion-plus" aria-hidden="true">+</span>
-            </summary>
-            <div class="accordion-body">
-              可以聽我上《電扶梯走左邊》的對談：<a class="text-link" href="https://drawwow.com/ian-jacky/" target="_blank" rel="noopener noreferrer">從上班族到全職創作者！做對選擇比能力更重要 ↗</a>，或讀原本的 <a class="text-link" href="https://drawwow.com/about/" target="_blank" rel="noopener noreferrer">完整關於伊恩頁面 ↗</a>。
-            </div>
-          </details>
+        <div class="service-contact-strip">
+          <span>合作聯絡信箱：<a class="text-link" href="mailto:ianchuang@drawwow.com">ianchuang@drawwow.com</a></span>
+          <span aria-hidden="true">·</span>
+          <a class="text-link" href="https://www.instagram.com/drawwow.ian/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+          <span aria-hidden="true">·</span>
+          <a class="text-link" href="https://drawwow.com/bio/" target="_blank" rel="noopener noreferrer">社群傳送門 ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- 4. 伊恩的每週來信 -->
-    <section class="band band-sand" aria-labelledby="about-newsletter-heading">
+    <!-- 7. 伊恩的每週來信 -->
+    <section class="band band-paper" aria-labelledby="about-newsletter-heading">
       <div class="container">
         <div class="letter-card">
           <span class="letter-stamp">伊恩的每週來信</span>
@@ -273,7 +568,7 @@
       </div>
       <div class="footer-bottom">
         <span>© 2026 畫畫可以當飯吃（原畫WOW！）· drawwow.com</span>
-        <span>獨立設計預覽 · preview/independent-v1（速寫課風格 v1.0）</span>
+        <span>獨立設計預覽 · preview/independent-v1（速寫課風格 v1.3）</span>
       </div>
     </div>
   </footer>

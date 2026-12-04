@@ -266,7 +266,7 @@
     return `
       <div class="ep-actions">
         ${buildActionLink(ep.video, "看影片", ICONS.video, ep.title)}
-        ${buildActionLink(ep.audio, "聽 Podcast", ICONS.audio, ep.title)}
+        ${buildActionLink(ep.audio, "Podcast", ICONS.audio, ep.title)}
         ${buildActionLink(ep.article, "讀文章", ICONS.article, ep.title)}
       </div>
     `;

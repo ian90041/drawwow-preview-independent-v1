@@ -7,9 +7,9 @@
   "use strict";
 
   const FEATURED_SPEC = [
-    { num: "01", question: "怎麼接到第一個案子", slug: "hsiehao" },
-    { num: "02", question: "怎麼讓畫畫逐步變成收入", slug: "yodaart" },
-    { num: "03", question: "怎麼做出自己的產品", slug: "umae" }
+    { num: "01", question: "沒美術背景也能靠畫畫開課嗎", slug: "zendala-snow" },
+    { num: "02", question: "插畫怎麼做成產品與一人公司", slug: "tsaotsao" },
+    { num: "03", question: "會畫畫卻賺不到錢差在哪", slug: "cm-interview" }
   ];
 
   const THEME_DEFINITIONS = [
@@ -316,7 +316,7 @@
       <article class="ep-card">
         ${questionHeader}
         <a class="ep-card-media" href="${escapeHtml(coverHref)}" target="_blank" rel="noopener noreferrer" aria-label="前往單集文章：${escapeHtml(ep.title)}">
-          ${buildThumbTag(ep, false)}
+          ${buildThumbTag(ep, Boolean(opts.eager))}
         </a>
         <div class="ep-card-body">
           <div class="ep-meta">
@@ -547,7 +547,8 @@
         return renderEpisodeCard(hit.ep, {
           question: item.question,
           qNum: item.num,
-          epNumber: hit.num
+          epNumber: hit.num,
+          eager: true
         });
       }).join("");
 
@@ -819,11 +820,11 @@
   document.addEventListener("DOMContentLoaded", function () {
     initMobileMenu();
     initPortraitFallbacks();
-    initSwipeCarousels();
     initExpandableLists();
     const list = typeof episodes !== "undefined" && Array.isArray(episodes) ? episodes : [];
     initTopicBinder(list);
     initSharedEpisodeMounts(list);
+    initSwipeCarousels();
     initCatalog(list);
   });
 })();

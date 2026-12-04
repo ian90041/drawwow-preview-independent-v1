@@ -2338,6 +2338,30 @@ a.owner-trust-pill:focus-visible {
   gap: 10px;
 }
 
+/* Featured 3 Episodes on Interviews Page (Mobile horizontal snap carousel -> Desktop 3-col grid) */
+.featured-swipe-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 4px var(--gutter) 12px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.featured-swipe-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.featured-swipe-grid > .ep-card {
+  flex: 0 0 86%;
+  max-width: 348px;
+  scroll-snap-align: start;
+}
+
 .media-head {
   display: flex;
   align-items: center;
@@ -2886,6 +2910,21 @@ a.owner-trust-pill:focus-visible {
     max-width: none;
   }
 
+  .featured-swipe-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    overflow-x: visible;
+    margin-inline: 0;
+    padding: 0;
+    scroll-snap-type: none;
+  }
+
+  .featured-swipe-grid > .ep-card {
+    flex: initial;
+    max-width: none;
+  }
+
   .service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
@@ -2942,7 +2981,8 @@ a.owner-trust-pill:focus-visible {
 @media (min-width: 1024px) {
   .card-grid-3,
   .step-grid,
-  .media-grid {
+  .media-grid,
+  .featured-swipe-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

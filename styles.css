@@ -3790,6 +3790,449 @@ a.owner-trust-pill:focus-visible {
   }
 }
 
+/* ==========================================================================
+   CM Illustration Camp Landing Page (preview/cm-camp.html, v1.8)
+   ========================================================================== */
+.service-card-featured {
+  background-color: var(--bg-paper);
+  border-color: var(--ink-warm);
+  box-shadow: 4px 5px 0 var(--ink-warm);
+}
+
+.camp-hero {
+  padding-top: 26px;
+  padding-bottom: 44px;
+}
+
+.camp-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+
+.camp-hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.camp-badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.camp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--bg-sand);
+  border: 1.5px solid var(--ink-dark);
+  color: var(--ink-dark);
+  font-size: 0.78125rem;
+  font-weight: 800;
+}
+
+.camp-hero-title {
+  font-size: clamp(1.75rem, 6.2vw, 2.75rem);
+  font-weight: 900;
+  line-height: 1.28;
+  letter-spacing: -0.015em;
+  color: var(--ink-dark);
+  text-wrap: balance;
+}
+
+.camp-hero-sub {
+  font-size: 1rem;
+  line-height: 1.78;
+  color: var(--ink-body);
+  max-width: 560px;
+}
+
+.camp-hero-figure {
+  background-color: var(--bg-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.camp-hero-figure img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.camp-hero-caption {
+  padding: 10px 14px;
+  background-color: var(--bg-sand-soft);
+  border-top: 2px solid var(--ink-dark);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Comparison Grid (Recorded Course vs CM Camp) */
+.camp-compare-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+.camp-compare-card {
+  background-color: var(--bg-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card-sm);
+  padding: 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.camp-compare-card.is-muted {
+  background-color: rgba(250, 247, 240, 0.72);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.camp-compare-card.is-highlight {
+  background-color: var(--bg-card);
+  border: 2.5px solid var(--ink-dark);
+  box-shadow: var(--shadow-card);
+}
+
+.camp-compare-title {
+  font-size: 1.08rem;
+  font-weight: 900;
+  color: var(--ink-dark);
+}
+
+.camp-check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.camp-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.camp-mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.78rem;
+  font-weight: 900;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.camp-mark.is-no {
+  background-color: rgba(89, 58, 55, 0.1);
+  color: var(--ink-muted);
+}
+
+.camp-mark.is-yes {
+  background-color: var(--bg-sand);
+  border: 1.5px solid var(--ink-dark);
+  color: var(--ink-dark);
+}
+
+.camp-quote-banner {
+  margin-top: 22px;
+  padding: 20px 22px;
+  background-color: var(--bg-card);
+  border: var(--border-ink);
+  border-left: 5px solid var(--ink-warm);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card-sm);
+}
+
+.camp-quote-text {
+  font-size: clamp(1.02rem, 3.2vw, 1.2rem);
+  font-weight: 800;
+  line-height: 1.6;
+  color: var(--ink-dark);
+}
+
+.camp-quote-source {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-warm-readable);
+}
+
+/* Gallery Rail (Mobile horizontal snap carousel -> Desktop 3-col grid) */
+.camp-gallery-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 4px var(--gutter) 12px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.camp-gallery-grid::-webkit-scrollbar {
+  display: none;
+}
+
+.camp-photo-card {
+  flex: 0 0 82%;
+  max-width: 340px;
+  scroll-snap-align: start;
+  background-color: var(--bg-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card-sm);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.camp-photo-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-bottom: 2px solid var(--ink-dark);
+}
+
+.camp-photo-cap {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.camp-photo-tag {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--ink-warm-readable);
+}
+
+.camp-photo-title {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  line-height: 1.48;
+  color: var(--ink-dark);
+}
+
+/* Day 1 / Day 2 Curriculum Cards */
+.camp-days-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.camp-day-card {
+  background-color: var(--bg-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.camp-day-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px dashed rgba(89, 58, 55, 0.25);
+}
+
+.camp-day-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background-color: var(--ink-dark);
+  color: var(--bg-paper);
+  font-family: var(--font-num);
+  font-size: 0.78125rem;
+  font-weight: 800;
+}
+
+.camp-day-hours {
+  font-family: var(--font-num);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-warm-readable);
+}
+
+.camp-day-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--ink-dark);
+}
+
+.camp-syllabus {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.camp-syllabus li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.62;
+  color: var(--ink-body);
+}
+
+.camp-step-num {
+  font-family: var(--font-num);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+  background-color: var(--bg-sand);
+  border: 1.5px solid var(--ink-dark);
+  border-radius: 6px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Embedded Episode Reference Bar inside Camp Page */
+.camp-episode-banner {
+  margin-top: 22px;
+  background-color: var(--bg-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card-sm);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  align-items: center;
+}
+
+.camp-episode-thumb {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid var(--ink-dark);
+  aspect-ratio: 16 / 9;
+}
+
+.camp-episode-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 1-on-1 Call Section */
+.camp-call-card {
+  background-color: var(--bg-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 22px 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+.camp-call-photo {
+  border-radius: var(--radius-md);
+  border: var(--border-ink);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
+.camp-call-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camp-call-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.camp-call-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+@media (min-width: 860px) {
+  .camp-hero {
+    padding-top: 40px;
+    padding-bottom: 56px;
+  }
+
+  .camp-hero-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 36px;
+  }
+
+  .camp-compare-grid,
+  .camp-days-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .camp-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    overflow-x: visible;
+    margin-inline: 0;
+    padding: 0;
+    scroll-snap-type: none;
+  }
+
+  .camp-photo-card {
+    flex: initial;
+    max-width: none;
+  }
+
+  .camp-episode-banner {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 20px;
+    padding: 18px 22px;
+  }
+
+  .camp-call-card {
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 28px;
+    padding: 28px 30px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

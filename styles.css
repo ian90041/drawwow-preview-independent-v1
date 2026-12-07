@@ -90,7 +90,7 @@ input {
   color: inherit;
 }
 
-h1, h2, h3, h4, p, ul, ol, figure {
+h1, h2, h3, h4, p, ul, ol, figure, blockquote {
   margin: 0;
 }
 
@@ -1775,10 +1775,11 @@ section[id] {
 }
 
 /* Tactile Accordion (inspired by sketch-course "點選 + 展開") */
-.accordion-list {
+.accordion-list,
+.faq-list {
   display: grid;
-  gap: 12px;
-  max-width: 780px;
+  gap: 14px;
+  max-width: 720px;
   margin-inline: auto;
 }
 
@@ -3957,26 +3958,44 @@ a.owner-trust-pill:focus-visible {
 }
 
 .camp-quote-banner {
-  margin-top: 22px;
-  padding: 20px 22px;
-  background-color: var(--bg-card);
-  border: var(--border-ink);
-  border-left: 5px solid var(--ink-warm);
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card-sm);
+  position: relative;
+  max-width: 720px;
+  margin: 38px auto 0;
+  padding: 28px 24px 26px;
+  text-align: center;
+  background: linear-gradient(180deg, rgba(240, 227, 204, 0.46), rgba(240, 227, 204, 0.16));
+  border-top: 1.5px dashed rgba(128, 96, 43, 0.45);
+  border-bottom: 1.5px dashed rgba(128, 96, 43, 0.45);
+  border-left: none;
+  border-right: none;
+  border-radius: 16px;
+  box-shadow: none;
+}
+
+.camp-quote-banner::before {
+  content: "“";
+  display: block;
+  font-family: Georgia, "Noto Serif TC", serif;
+  font-size: 3.1rem;
+  line-height: 0.7;
+  color: var(--ink-warm);
+  opacity: 0.72;
+  margin-bottom: 10px;
 }
 
 .camp-quote-text {
-  font-size: clamp(1.02rem, 3.2vw, 1.2rem);
+  font-size: clamp(1.125rem, 3.2vw, 1.35rem);
   font-weight: 800;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--ink-dark);
+  text-wrap: balance;
 }
 
 .camp-quote-source {
-  margin-top: 8px;
+  margin-top: 12px;
   font-size: 0.8125rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
   color: var(--ink-warm-readable);
 }
 

@@ -2322,10 +2322,37 @@ a.owner-trust-pill:focus-visible {
   border: var(--border-ink);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card-sm);
-  padding: 16px 16px 15px;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.media-thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 2px solid var(--ink-dark);
+  background-color: var(--bg-sand);
+}
+
+.media-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 240ms var(--ease);
+}
+
+.media-card:hover .media-thumb img {
+  transform: scale(1.03);
+}
+
+.media-body {
+  padding: 14px 16px 15px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  flex: 1;
 }
 
 /* Featured 3 Episodes on Interviews Page (Mobile horizontal snap carousel -> Desktop 3-col grid) */
@@ -2882,7 +2909,11 @@ a.owner-trust-pill:focus-visible {
   .media-card {
     flex: initial;
     max-width: none;
-    padding: 18px 18px 16px;
+    padding: 0;
+  }
+
+  .media-body {
+    padding: 16px 18px 16px;
   }
 
   .yt-grid {

@@ -1326,6 +1326,10 @@ section[id] {
   justify-items: center;
 }
 
+.letter-card .section-desc {
+  max-width: 34em;
+}
+
 .letter-stamp {
   display: inline-flex;
   align-items: center;

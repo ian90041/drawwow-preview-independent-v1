@@ -102,18 +102,8 @@ h1, h2, h3, h4 {
   white-space: nowrap;
 }
 
-.hero-sub,
-.page-lead,
-.section-desc,
-.owner-copy,
-.problem-copy,
-.pillar-copy,
-.step-desc,
-.speaking-desc,
-.media-desc,
-.speaking-cta-copy {
-  text-wrap: pretty;
-}
+/* Note: Avoid text-wrap: pretty on multi-line CJK paragraphs; WebKit/iOS Safari
+   aggressively narrows every line to balance rag length, leaving wide right margins. */
 
 ul, ol {
   padding: 0;
@@ -3077,7 +3067,6 @@ a.owner-trust-pill:focus-visible {
   font-size: 1rem;
   line-height: 1.75;
   color: var(--ink-body);
-  text-wrap: pretty;
 }
 
 .article-author-bar {
@@ -3347,7 +3336,6 @@ a.owner-trust-pill:focus-visible {
 
 .article-prose p {
   margin: 0;
-  text-wrap: pretty;
 }
 
 .article-prose p + p {
@@ -3732,7 +3720,6 @@ a.owner-trust-pill:focus-visible {
   font-size: 0.9375rem;
   line-height: 1.72;
   color: var(--ink-body);
-  text-wrap: pretty;
 }
 
 @media (min-width: 720px) {

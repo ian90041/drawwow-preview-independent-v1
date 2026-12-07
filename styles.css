@@ -3394,16 +3394,16 @@ a.owner-trust-pill:focus-visible {
   color: var(--ink-dark);
 }
 
-/* Podcast Embed Card */
+/* Podcast Embed Card (transparent + frameless to avoid iOS Safari white corner gaps against Apple's own rounded card) */
 .article-prose iframe[src*="embed.podcasts.apple.com"] {
   display: block;
   width: 100% !important;
   max-width: 100% !important;
   height: 175px;
-  border: var(--border-ink) !important;
-  border-radius: var(--radius-md) !important;
-  box-shadow: var(--shadow-card-sm);
-  background-color: var(--bg-card);
+  border: 0 !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  background-color: transparent !important;
   margin: 0 0 1.6em;
   scroll-margin-top: calc(var(--header-h) + 22px);
 }

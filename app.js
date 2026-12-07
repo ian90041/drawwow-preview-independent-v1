@@ -255,28 +255,44 @@
     });
   }
 
+  const PREVIEW_ARTICLE_ROUTES = {
+    "zendala-snow": "./episode.html"
+  };
+
+  function getArticleHref(ep) {
+    if (ep && ep.slug && PREVIEW_ARTICLE_ROUTES[ep.slug]) {
+      return PREVIEW_ARTICLE_ROUTES[ep.slug];
+    }
+    return (ep && ep.article) || "";
+  }
+
+  function externalAttrs(url) {
+    return /^https?:\/\//i.test(String(url || "")) ? ' target="_blank" rel="noopener noreferrer"' : "";
+  }
+
   function buildActionLink(url, label, iconSvg, episodeTitle) {
     if (!url) {
       return `<span class="ep-action is-missing" aria-disabled="true" title="${escapeHtml(label)}待補">${iconSvg}<span>${escapeHtml(label)}待補</span></span>`;
     }
-    return `<a class="ep-action" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(label)}：${escapeHtml(episodeTitle)}">${iconSvg}<span>${escapeHtml(label)}</span></a>`;
+    return `<a class="ep-action" href="${escapeHtml(url)}"${externalAttrs(url)} aria-label="${escapeHtml(label)}：${escapeHtml(episodeTitle)}">${iconSvg}<span>${escapeHtml(label)}</span></a>`;
   }
 
   function renderActionBar(ep) {
+    const articleUrl = getArticleHref(ep);
     return `
       <div class="ep-actions">
         ${buildActionLink(ep.video, "看影片", ICONS.video, ep.title)}
         ${buildActionLink(ep.audio, "Podcast", ICONS.audio, ep.title)}
-        ${buildActionLink(ep.article, "讀文章", ICONS.article, ep.title)}
+        ${buildActionLink(articleUrl, "讀文章", ICONS.article, ep.title)}
       </div>
     `;
   }
 
   function renderSpotlight(ep, epNumber) {
-    const coverHref = ep.article || ep.video || "#";
+    const coverHref = getArticleHref(ep) || ep.video || "#";
     return `
       <article class="spotlight-card">
-        <a class="spotlight-media" href="${escapeHtml(coverHref)}" target="_blank" rel="noopener noreferrer" aria-label="前往單集文章：${escapeHtml(ep.title)}">
+        <a class="spotlight-media" href="${escapeHtml(coverHref)}"${externalAttrs(coverHref)} aria-label="前往單集文章：${escapeHtml(ep.title)}">
           ${buildThumbTag(ep, true)}
         </a>
         <div class="spotlight-body">
@@ -287,7 +303,7 @@
             <span>畫畫可以當飯吃</span>
           </div>
           <h3 class="spotlight-title">
-            <a href="${escapeHtml(coverHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ep.title)}</a>
+            <a href="${escapeHtml(coverHref)}"${externalAttrs(coverHref)}>${escapeHtml(ep.title)}</a>
           </h3>
           <p class="ep-summary">${escapeHtml(ep.summary)}</p>
           ${renderActionBar(ep)}
@@ -298,7 +314,7 @@
 
   function renderEpisodeCard(ep, options) {
     const opts = options || {};
-    const coverHref = ep.article || ep.video || "#";
+    const coverHref = getArticleHref(ep) || ep.video || "#";
     const questionHeader = opts.question
       ? `
         <div class="ep-card-question">
@@ -315,7 +331,7 @@
     return `
       <article class="ep-card">
         ${questionHeader}
-        <a class="ep-card-media" href="${escapeHtml(coverHref)}" target="_blank" rel="noopener noreferrer" aria-label="前往單集文章：${escapeHtml(ep.title)}">
+        <a class="ep-card-media" href="${escapeHtml(coverHref)}"${externalAttrs(coverHref)} aria-label="前往單集文章：${escapeHtml(ep.title)}">
           ${buildThumbTag(ep, Boolean(opts.eager))}
         </a>
         <div class="ep-card-body">
@@ -324,7 +340,7 @@
             <time datetime="${escapeHtml(ep.date)}">${escapeHtml(formatDate(ep.date))}</time>
           </div>
           <h3 class="ep-card-title">
-            <a href="${escapeHtml(coverHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ep.title)}</a>
+            <a href="${escapeHtml(coverHref)}"${externalAttrs(coverHref)}>${escapeHtml(ep.title)}</a>
           </h3>
           <p class="ep-card-summary">${escapeHtml(ep.summary)}</p>
           <div class="ep-card-footer">
@@ -817,6 +833,139 @@
     });
   }
 
+  function initArticlePage(list) {
+    const prose = document.getElementById("article-prose");
+    if (!prose) return;
+
+    // 1. Tag first Apple Podcasts iframe & YouTube embed for hero quick-jump buttons
+    const podcastFrame = prose.querySelector('iframe[src*="embed.podcasts.apple.com"]');
+    if (podcastFrame && !podcastFrame.id) {
+      podcastFrame.id = "ep-podcast";
+    }
+    const ytEmbed = prose.querySelector(".wp-block-embed-youtube");
+    if (ytEmbed && !ytEmbed.id) {
+      ytEmbed.id = "ep-video";
+    }
+
+    // 2. Auto-generate Mobile & Desktop Table of Contents from native WP H2 headings
+    const headings = Array.prototype.slice.call(prose.querySelectorAll("h2"));
+    const mobileList = document.getElementById("article-toc-mobile-list");
+    const desktopList = document.getElementById("article-toc-desktop-list");
+    const mobileCount = document.getElementById("article-toc-count");
+    const mobileDetails = document.getElementById("article-toc-mobile");
+
+    if (headings.length > 0) {
+      if (mobileCount) {
+        mobileCount.textContent = "快速跳轉本文段落（" + headings.length + " 段）";
+      }
+      const tocMarkup = headings
+        .map(function (h, idx) {
+          const id = h.id || "sec-" + (idx + 1);
+          h.id = id;
+          const label = h.textContent.trim();
+          const num = String(idx + 1).padStart(2, "0");
+          return `<a class="toc-link" href="#${escapeHtml(id)}" data-toc-target="${escapeHtml(id)}"><span class="toc-num">${num}</span><span>${escapeHtml(label)}</span></a>`;
+        })
+        .join("");
+
+      if (mobileList) {
+        mobileList.innerHTML = tocMarkup;
+        mobileList.querySelectorAll("a").forEach(function (a) {
+          a.addEventListener("click", function () {
+            if (mobileDetails) mobileDetails.open = false;
+          });
+        });
+      }
+      if (desktopList) {
+        desktopList.innerHTML = tocMarkup;
+      }
+
+      // Active heading highlight on scroll
+      if (desktopList && "IntersectionObserver" in window) {
+        const tocLinks = Array.prototype.slice.call(desktopList.querySelectorAll(".toc-link"));
+        const setActive = function (id) {
+          tocLinks.forEach(function (link) {
+            link.classList.toggle("is-active", link.getAttribute("data-toc-target") === id);
+          });
+        };
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                setActive(entry.target.id);
+              }
+            });
+          },
+          { rootMargin: "-90px 0px -65% 0px", threshold: 0 }
+        );
+        headings.forEach(function (h) {
+          observer.observe(h);
+        });
+      }
+    }
+
+    // 3. Reading progress bar
+    const progressBar = document.getElementById("read-progress-bar");
+    if (progressBar) {
+      let ticking = false;
+      const updateProgress = function () {
+        ticking = false;
+        const rect = prose.getBoundingClientRect();
+        const totalDist = Math.max(1, prose.offsetHeight - window.innerHeight * 0.55);
+        const passed = Math.max(0, -rect.top + 120);
+        const pct = Math.max(0, Math.min(100, (passed / totalDist) * 100));
+        progressBar.style.width = pct.toFixed(1) + "%";
+      };
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (!ticking) {
+            ticking = true;
+            window.requestAnimationFrame(updateProgress);
+          }
+        },
+        { passive: true }
+      );
+      updateProgress();
+    }
+
+    // 4. Make native Kadence Accordion FAQ panes interactive in static preview
+    prose.querySelectorAll(".wp-block-kadence-pane").forEach(function (pane) {
+      const btn = pane.querySelector(".kt-blocks-accordion-header");
+      if (!btn) return;
+      btn.setAttribute("aria-expanded", "false");
+      btn.addEventListener("click", function () {
+        const isOpen = pane.classList.toggle("is-open");
+        btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+    });
+
+    // 5. Render Related Interviews (auto-pulled from episodes.js)
+    const relatedMount = document.getElementById("related-episodes-mount");
+    if (relatedMount && list.length > 0) {
+      const rawSlugs = (relatedMount.getAttribute("data-related-slugs") || "tsaotsao,cm-interview,roy")
+        .split(",")
+        .map(function (s) {
+          return s.trim();
+        })
+        .filter(Boolean);
+      const total = list.length;
+      const bySlug = new Map(
+        list.map(function (ep, idx) {
+          return [ep.slug, { ep: ep, num: total - idx }];
+        })
+      );
+      relatedMount.innerHTML = rawSlugs
+        .map(function (slug) {
+          const hit = bySlug.get(slug);
+          if (!hit) return "";
+          return renderEpisodeCard(hit.ep, { epNumber: hit.num, eager: true });
+        })
+        .join("");
+      attachImageFallbacks(relatedMount);
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initMobileMenu();
     initPortraitFallbacks();
@@ -824,6 +973,7 @@
     const list = typeof episodes !== "undefined" && Array.isArray(episodes) ? episodes : [];
     initTopicBinder(list);
     initSharedEpisodeMounts(list);
+    initArticlePage(list);
     initSwipeCarousels();
     initCatalog(list);
   });

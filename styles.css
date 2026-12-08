@@ -4186,7 +4186,8 @@ a.owner-trust-pill:focus-visible {
   border-radius: var(--radius-md);
   border: var(--border-ink);
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
+  background-color: var(--ink-dark);
 }
 
 .camp-call-photo img {
@@ -4250,7 +4251,7 @@ a.owner-trust-pill:focus-visible {
   }
 
   .camp-call-card {
-    grid-template-columns: 320px minmax(0, 1fr);
+    grid-template-columns: 400px minmax(0, 1fr);
     gap: 28px;
     padding: 28px 30px;
   }

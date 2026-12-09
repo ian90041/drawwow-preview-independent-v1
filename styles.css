@@ -4257,6 +4257,273 @@ a.owner-trust-pill:focus-visible {
   }
 }
 
+/* ==========================================================================
+   Bullet Journal Hub Page (bujo.html)
+   ========================================================================== */
+.bujo-hero {
+  padding-top: 28px;
+  padding-bottom: 42px;
+}
+
+.bujo-hero-wrap {
+  max-width: 780px;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.bujo-hero-title {
+  font-size: clamp(1.95rem, 6.2vw, 2.85rem);
+  font-weight: 900;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: var(--ink-dark);
+  text-wrap: balance;
+}
+
+.bujo-hero-sub {
+  font-size: clamp(0.975rem, 2.5vw, 1.0625rem);
+  line-height: 1.75;
+  color: var(--ink-body);
+  max-width: 60ch;
+}
+
+.bujo-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.bujo-stat-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background-color: var(--bg-sand);
+  border: 1.5px solid var(--ink-dark);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--ink-dark);
+}
+
+/* 3-Column Learning Path / Courses Grid */
+.bujo-courses-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.bujo-course-card {
+  background-color: var(--bg-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.bujo-course-card.is-featured {
+  border-width: 2.5px;
+  box-shadow: 6px 7px 0 var(--ink-dark);
+}
+
+.bujo-course-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-bottom: 2px solid var(--ink-dark);
+  background-color: var(--bg-sand);
+  overflow: hidden;
+}
+
+.bujo-course-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bujo-course-cover-art {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 18px;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 255, 255, 0.55), transparent 55%),
+    linear-gradient(135deg, #F6E9D2 0%, #EAD6B3 100%);
+  color: var(--ink-dark);
+}
+
+.bujo-cover-kicker {
+  font-family: var(--font-num);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background-color: var(--bg-paper);
+  border: 1.5px solid var(--ink-dark);
+}
+
+.bujo-cover-big {
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.bujo-cover-sub {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-warm-readable);
+}
+
+.bujo-course-body {
+  padding: 18px 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+}
+
+.bujo-course-title {
+  font-size: 1.18rem;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--ink-dark);
+}
+
+.bujo-course-desc {
+  font-size: 0.9125rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+.bujo-course-foot {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+/* Article Track Tabs & 3x2 Symmetric Grid */
+.bujo-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+
+.bujo-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 2px solid var(--ink-dark);
+  background-color: var(--bg-card);
+  color: var(--ink-dark);
+  font-size: 0.9375rem;
+  font-weight: 800;
+  box-shadow: 2px 3px 0 var(--ink-dark);
+  cursor: pointer;
+  transition: transform 120ms var(--ease), box-shadow 120ms var(--ease), background-color 120ms var(--ease);
+}
+
+.bujo-tab-btn[aria-selected="true"] {
+  background-color: var(--ink-dark);
+  color: var(--bg-paper);
+  box-shadow: none;
+  transform: translate(1px, 2px);
+}
+
+.bujo-articles-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.bujo-articles-grid[hidden] {
+  display: none;
+}
+
+.bujo-article-card {
+  background-color: var(--bg-card);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card-sm);
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 140ms var(--ease), box-shadow 140ms var(--ease);
+}
+
+.bujo-article-card:hover {
+  transform: translate(-1px, -2px);
+  box-shadow: 5px 6px 0 var(--ink-dark);
+}
+
+.bujo-article-title {
+  font-size: 1.04rem;
+  font-weight: 800;
+  line-height: 1.48;
+  color: var(--ink-dark);
+}
+
+.bujo-article-desc {
+  font-size: 0.875rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+}
+
+.bujo-article-foot {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1.5px dashed rgba(89, 58, 55, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bujo-archive-links {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+@media (min-width: 760px) {
+  .bujo-articles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 960px) {
+  .bujo-hero {
+    padding-top: 44px;
+    padding-bottom: 56px;
+  }
+
+  .bujo-courses-grid,
+  .bujo-articles-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

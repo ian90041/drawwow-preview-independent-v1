@@ -4276,9 +4276,9 @@ a.owner-trust-pill:focus-visible {
 }
 
 .bujo-hero-title {
-  font-size: clamp(1.95rem, 6.2vw, 2.85rem);
+  font-size: clamp(1.5rem, 5.8vw, 2.75rem);
   font-weight: 900;
-  line-height: 1.24;
+  line-height: 1.26;
   letter-spacing: -0.015em;
   color: var(--ink-dark);
   text-wrap: balance;

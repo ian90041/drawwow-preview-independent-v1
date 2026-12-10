@@ -4461,10 +4461,10 @@ a.owner-trust-pill:focus-visible {
   border: var(--border-ink);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card-sm);
-  padding: 18px 18px 16px;
+  padding: 0;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 10px;
   transition: transform 140ms var(--ease), box-shadow 140ms var(--ease);
 }
 
@@ -4473,16 +4473,43 @@ a.owner-trust-pill:focus-visible {
   box-shadow: 5px 6px 0 var(--ink-dark);
 }
 
+.bujo-article-thumb {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 2px solid var(--ink-dark);
+  background-color: var(--bg-sand);
+}
+
+.bujo-article-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 240ms var(--ease);
+}
+
+.bujo-article-card:hover .bujo-article-thumb img {
+  transform: scale(1.03);
+}
+
+.bujo-article-body {
+  padding: 14px 16px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  flex: 1;
+}
+
 .bujo-article-title {
-  font-size: 1.04rem;
+  font-size: 1.02rem;
   font-weight: 800;
-  line-height: 1.48;
+  line-height: 1.46;
   color: var(--ink-dark);
 }
 
 .bujo-article-desc {
   font-size: 0.875rem;
-  line-height: 1.62;
+  line-height: 1.6;
   color: var(--ink-muted);
 }
 

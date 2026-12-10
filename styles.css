@@ -4496,6 +4496,10 @@ a.owner-trust-pill:focus-visible {
   gap: 8px;
 }
 
+.bujo-article-panel[hidden] {
+  display: none;
+}
+
 .bujo-archive-links {
   margin-top: 22px;
   display: flex;
@@ -4504,8 +4508,56 @@ a.owner-trust-pill:focus-visible {
   gap: 14px;
 }
 
+/* Mobile horizontal swipe rails for bujo.html to cut vertical scroll length */
+.bujo-mobile-rail {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  margin-inline: calc(var(--gutter) * -1);
+  padding: 4px var(--gutter) 12px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.bujo-mobile-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.bujo-mobile-rail > * {
+  flex: 0 0 84%;
+  max-width: 340px;
+  scroll-snap-align: start;
+}
+
 @media (min-width: 760px) {
-  .bujo-articles-grid {
+  .bujo-mobile-rail {
+    display: grid;
+    overflow-x: visible;
+    margin-inline: 0;
+    padding: 0;
+    scroll-snap-type: none;
+  }
+
+  .bujo-mobile-rail > * {
+    flex: initial;
+    max-width: none;
+  }
+
+  .problem-grid.bujo-mobile-rail {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .camp-compare-grid.bujo-mobile-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .bujo-courses-grid.bujo-mobile-rail,
+  .bujo-articles-grid.bujo-mobile-rail {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
@@ -4518,7 +4570,9 @@ a.owner-trust-pill:focus-visible {
   }
 
   .bujo-courses-grid,
-  .bujo-articles-grid {
+  .bujo-courses-grid.bujo-mobile-rail,
+  .bujo-articles-grid,
+  .bujo-articles-grid.bujo-mobile-rail {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 18px;
   }

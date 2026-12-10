@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=1.9.1">
+  <link rel="stylesheet" href="./styles.css?v=1.9.2">
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳至主要內容</a>
@@ -157,15 +157,24 @@
       </div>
     </section>
 
-    <!-- 2. 為什麼選擇子彈筆記？ -->
-    <section class="band band-sand" aria-labelledby="bujo-why-heading">
+    <!-- 2. 為什麼選擇子彈筆記？（手機橫滑 1/3 · 桌面 3 欄） -->
+    <section class="band band-sand band-swipe-host" aria-labelledby="bujo-why-heading">
       <div class="container">
         <div class="section-head section-head-center">
           <span class="section-kicker">管理生活與工作的生產力系統</span>
           <h2 class="section-title" id="bujo-why-heading">為什麼選擇<span class="hl nw">子彈筆記</span>？</h2>
         </div>
 
-        <div class="problem-grid">
+        <div class="swipe-hint" aria-label="左右滑動操作提示">
+          <span>← 左右滑動看 3 大好處</span>
+          <div class="swipe-hint-controls">
+            <span class="swipe-counter" data-swipe-counter="bujo-why-rail">1 / 3</span>
+            <button type="button" class="swipe-nav-btn" data-swipe-prev="bujo-why-rail" aria-label="上一張">‹</button>
+            <button type="button" class="swipe-nav-btn" data-swipe-next="bujo-why-rail" aria-label="下一張">›</button>
+          </div>
+        </div>
+
+        <div class="problem-grid bujo-mobile-rail" id="bujo-why-rail" data-swipe-rail="bujo-why-rail">
           <article class="problem-card">
             <span class="problem-icon" aria-hidden="true">01</span>
             <h3 class="problem-title">清空大腦，減輕焦慮</h3>
@@ -187,8 +196,8 @@
       </div>
     </section>
 
-    <!-- 3. 你是哪一種人？手寫 vs 數位比較 -->
-    <section class="band band-paper" id="compare" aria-labelledby="bujo-compare-heading">
+    <!-- 3. 你是哪一種人？手寫 vs 數位比較（手機左右橫滑對照 1/2 · 桌面並排） -->
+    <section class="band band-paper band-swipe-host" id="compare" aria-labelledby="bujo-compare-heading">
       <div class="container">
         <div class="section-head section-head-center">
           <span class="section-kicker">先選最適合你的工具，不必硬撐</span>
@@ -196,7 +205,16 @@
           <p class="section-desc">兩種方式的核心邏輯完全相通，差別只在載體與使用場景——挑一個你最願意每天打開的開始就好。</p>
         </div>
 
-        <div class="camp-compare-grid">
+        <div class="swipe-hint" aria-label="左右滑動操作提示">
+          <span>← 左右滑動比較手寫與數位派</span>
+          <div class="swipe-hint-controls">
+            <span class="swipe-counter" data-swipe-counter="bujo-compare-rail">1 / 2</span>
+            <button type="button" class="swipe-nav-btn" data-swipe-prev="bujo-compare-rail" aria-label="上一張">‹</button>
+            <button type="button" class="swipe-nav-btn" data-swipe-next="bujo-compare-rail" aria-label="下一張">›</button>
+          </div>
+        </div>
+
+        <div class="camp-compare-grid bujo-mobile-rail" id="bujo-compare-rail" data-swipe-rail="bujo-compare-rail">
           <article class="camp-compare-card">
             <span class="step-tag">我是手寫派 · 極簡紙本</span>
             <h3 class="camp-compare-title">喜歡紙筆觸感，在 AI 時代找回平靜</h3>
@@ -243,8 +261,8 @@
       </div>
     </section>
 
-    <!-- 4. 跟著伊恩一起升級：3 條完整學習路徑 -->
-    <section class="band band-sand" id="courses" aria-labelledby="bujo-courses-heading">
+    <!-- 4. 跟著伊恩一起升級：3 條完整學習路徑（手機橫滑 1/3 · 桌面 3 欄） -->
+    <section class="band band-sand band-swipe-host" id="courses" aria-labelledby="bujo-courses-heading">
       <div class="container">
         <div class="section-head section-head-center">
           <span class="section-kicker">從免費體驗到完整系統實戰</span>
@@ -252,7 +270,16 @@
           <p class="section-desc">無論你想先免費試水溫，或一次跟著完整課綱與學員社團上手，都可以從這三條路徑挑一個開始。</p>
         </div>
 
-        <div class="bujo-courses-grid">
+        <div class="swipe-hint" aria-label="左右滑動操作提示">
+          <span>← 左右滑動看 3 條學習路徑</span>
+          <div class="swipe-hint-controls">
+            <span class="swipe-counter" data-swipe-counter="bujo-courses-rail">1 / 3</span>
+            <button type="button" class="swipe-nav-btn" data-swipe-prev="bujo-courses-rail" aria-label="上一門課">‹</button>
+            <button type="button" class="swipe-nav-btn" data-swipe-next="bujo-courses-rail" aria-label="下一門課">›</button>
+          </div>
+        </div>
+
+        <div class="bujo-courses-grid bujo-mobile-rail" id="bujo-courses-rail" data-swipe-rail="bujo-courses-rail">
           <!-- 路徑 1：免費 7 天 Email 入門課 -->
           <article class="bujo-course-card">
             <div class="bujo-course-cover">
@@ -280,7 +307,7 @@
           <!-- 路徑 2：極簡手寫子彈筆記（PPA） -->
           <article class="bujo-course-card">
             <div class="bujo-course-cover">
-              <img src="https://static.pressplay.cc/static/uploads/project/8DB571E04FE2D00A12B4AD866B4A75B2/project_image/20260706/F2A492479E88A6A40A01AE74D5BD2B18/6a4b40d753695F2A492479E88A6A40A01AE74D5BD2B1820260706134455.jpg" alt="極簡手寫子彈筆記：AI 時代找回平靜的人生整理術 課程封面" width="960" height="540" loading="lazy" decoding="async">
+              <img src="https://static.pressplay.cc/static/uploads/project/8DB571E04FE2D00A12B4AD866B4A75B2/project_image/20260706/F2A492479E88A6A40A01AE74D5BD2B18/6a4b40d753695F2A492479E88A6A40A01AE74D5BD2B1820260706134455.jpg" alt="極簡手寫子彈筆記：AI 時代找回平靜的人生整理術 課程封面" width="960" height="540" loading="eager" decoding="async">
             </div>
             <div class="bujo-course-body">
               <span class="step-tag">⭐ 最好上手 · PPA 線上課</span>
@@ -300,7 +327,7 @@
           <!-- 路徑 3：Heptabase 數位子彈筆記（PPA） -->
           <article class="bujo-course-card is-featured">
             <div class="bujo-course-cover">
-              <img src="https://static.pressplay.cc/static/uploads/enh_kv/res/16D5DC010DB62E405A0948663454ECBA/1747419395_resized.jpg" alt="Heptabase 數位子彈筆記｜規劃人生、管理工作，取回人生主導權 課程封面" width="960" height="540" loading="lazy" decoding="async">
+              <img src="https://static.pressplay.cc/static/uploads/enh_kv/res/16D5DC010DB62E405A0948663454ECBA/1747419395_resized.jpg" alt="Heptabase 數位子彈筆記｜規劃人生、管理工作，取回人生主導權 課程封面" width="960" height="540" loading="eager" decoding="async">
             </div>
             <div class="bujo-course-body">
               <span class="step-tag">⭐ 最受好評 · 瓦基推薦</span>
@@ -320,8 +347,8 @@
       </div>
     </section>
 
-    <!-- 5. 精選必讀文章（數位 6 篇 / 手寫 6 篇，3x2 對稱切換） -->
-    <section class="band band-paper" id="articles" aria-labelledby="bujo-articles-heading">
+    <!-- 5. 精選必讀文章（手機橫滑 1/6 · 桌面 3x2 對稱切換） -->
+    <section class="band band-paper band-swipe-host" id="articles" aria-labelledby="bujo-articles-heading">
       <div class="container">
         <div class="section-head section-head-center">
           <span class="section-kicker">精選教學文章 · 直接讀起來</span>
@@ -330,139 +357,161 @@
         </div>
 
         <div class="bujo-tabs" role="tablist" aria-label="子彈筆記文章分類">
-          <button type="button" class="bujo-tab-btn" role="tab" id="tab-digital" aria-selected="true" aria-controls="panel-digital" data-bujo-tab="digital">數位子彈筆記（6 篇精選）</button>
-          <button type="button" class="bujo-tab-btn" role="tab" id="tab-analog" aria-selected="false" aria-controls="panel-analog" data-bujo-tab="analog">手寫子彈筆記（6 篇精選）</button>
+          <button type="button" class="bujo-tab-btn" role="tab" id="tab-digital" aria-selected="true" aria-controls="panel-digital" data-bujo-tab="digital">數位精選（6）</button>
+          <button type="button" class="bujo-tab-btn" role="tab" id="tab-analog" aria-selected="false" aria-controls="panel-analog" data-bujo-tab="analog">手寫精選（6）</button>
         </div>
 
         <!-- 數位精選 6 篇 -->
-        <div class="bujo-articles-grid" id="panel-digital" role="tabpanel" aria-labelledby="tab-digital">
-          <article class="bujo-article-card">
-            <span class="step-tag">克服拖延</span>
-            <h3 class="bujo-article-title">擺脫拖延症：用 Heptabase 數位子彈筆記 3 步驟重新掌握生活、工作</h3>
-            <p class="bujo-article-desc">拆解明明知道很重要卻遲遲不動手的心魔，用 3 個具體步驟讓任務真正推進。</p>
-            <div class="bujo-article-foot">
-              <span class="media-date">數位子彈筆記</span>
-              <a class="text-link" href="https://drawwow.com/procras/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
+        <div class="bujo-article-panel" id="panel-digital" role="tabpanel" aria-labelledby="tab-digital">
+          <div class="swipe-hint" aria-label="左右滑動操作提示">
+            <span>← 左右滑動看 6 篇數位精選</span>
+            <div class="swipe-hint-controls">
+              <span class="swipe-counter" data-swipe-counter="bujo-digital-rail">1 / 6</span>
+              <button type="button" class="swipe-nav-btn" data-swipe-prev="bujo-digital-rail" aria-label="上一篇">‹</button>
+              <button type="button" class="swipe-nav-btn" data-swipe-next="bujo-digital-rail" aria-label="下一篇">›</button>
             </div>
-          </article>
+          </div>
 
-          <article class="bujo-article-card">
-            <span class="step-tag">軟體評比</span>
-            <h3 class="bujo-article-title">數位筆記軟體比較：為什麼我選擇用 Heptabase 做數位子彈筆記的 3 個原因</h3>
-            <p class="bujo-article-desc">比較 Notion、Obsidian 與 Heptabase 的使用差異，幫你判斷哪一款最合你的思維方式。</p>
-            <div class="bujo-article-foot">
-              <span class="media-date">好用工具</span>
-              <a class="text-link" href="https://drawwow.com/noteapp/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
-            </div>
-          </article>
+          <div class="bujo-articles-grid bujo-mobile-rail" id="bujo-digital-rail" data-swipe-rail="bujo-digital-rail">
+            <article class="bujo-article-card">
+              <span class="step-tag">克服拖延</span>
+              <h3 class="bujo-article-title">擺脫拖延症：用 Heptabase 數位子彈筆記 3 步驟重新掌握生活、工作</h3>
+              <p class="bujo-article-desc">拆解明明知道很重要卻遲遲不動手的心魔，用 3 個具體步驟讓任務真正推進。</p>
+              <div class="bujo-article-foot">
+                <span class="media-date">數位子彈筆記</span>
+                <a class="text-link" href="https://drawwow.com/procras/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
+              </div>
+            </article>
 
-          <article class="bujo-article-card">
-            <span class="step-tag">成長系統</span>
-            <h3 class="bujo-article-title">用數位子彈筆記「我獨自升級」：打造成長系統，告別盲目的努力！</h3>
-            <p class="bujo-article-desc">把長期目標拆成看得到經驗值累積的日常任務，讓每天的努力都留下軌跡。</p>
-            <div class="bujo-article-foot">
-              <span class="media-date">數位子彈筆記</span>
-              <a class="text-link" href="https://drawwow.com/bujo-level/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
-            </div>
-          </article>
+            <article class="bujo-article-card">
+              <span class="step-tag">軟體評比</span>
+              <h3 class="bujo-article-title">數位筆記軟體比較：為什麼我選擇用 Heptabase 做數位子彈筆記的 3 個原因</h3>
+              <p class="bujo-article-desc">比較 Notion、Obsidian 與 Heptabase 的使用差異，幫你判斷哪一款最合你的思維方式。</p>
+              <div class="bujo-article-foot">
+                <span class="media-date">好用工具</span>
+                <a class="text-link" href="https://drawwow.com/noteapp/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
+              </div>
+            </article>
 
-          <article class="bujo-article-card">
-            <span class="step-tag">年度回顧</span>
-            <h3 class="bujo-article-title">如何用數位子彈筆記做年度回顧？3 個步驟，把迷惘變成明年動力 feat. Heptabase AI</h3>
-            <p class="bujo-article-desc">用 3 個回顧步驟搭配 AI 幫你整理一整年的重點，不再每年底都覺得時間白白過了。</p>
-            <div class="bujo-article-foot">
-              <span class="media-date">覆盤實戰</span>
-              <a class="text-link" href="https://drawwow.com/yearly-review/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
-            </div>
-          </article>
+            <article class="bujo-article-card">
+              <span class="step-tag">成長系統</span>
+              <h3 class="bujo-article-title">用數位子彈筆記「我獨自升級」：打造成長系統，告別盲目的努力！</h3>
+              <p class="bujo-article-desc">把長期目標拆成看得到經驗值累積的日常任務，讓每天的努力都留下軌跡。</p>
+              <div class="bujo-article-foot">
+                <span class="media-date">數位子彈筆記</span>
+                <a class="text-link" href="https://drawwow.com/bujo-level/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
+              </div>
+            </article>
 
-          <article class="bujo-article-card">
-            <span class="step-tag">瓦基專訪</span>
-            <h3 class="bujo-article-title">透過數位子彈筆記改變人生：瓦基訪談伊恩精華文章</h3>
-            <p class="bujo-article-desc">在《下一本讀什麼》受訪的文字精華：我是如何靠記錄與反思從上班族走到全職創作。</p>
-            <div class="bujo-article-foot">
-              <span class="media-date">受訪精華</span>
-              <a class="text-link" href="https://drawwow.com/waki-bujo/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
-            </div>
-          </article>
+            <article class="bujo-article-card">
+              <span class="step-tag">年度回顧</span>
+              <h3 class="bujo-article-title">如何用數位子彈筆記做年度回顧？3 個步驟，把迷惘變成明年動力 feat. Heptabase AI</h3>
+              <p class="bujo-article-desc">用 3 個回顧步驟搭配 AI 幫你整理一整年的重點，不再每年底都覺得時間白白過了。</p>
+              <div class="bujo-article-foot">
+                <span class="media-date">覆盤實戰</span>
+                <a class="text-link" href="https://drawwow.com/yearly-review/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
+              </div>
+            </article>
 
-          <article class="bujo-article-card">
-            <span class="step-tag">工作坊精華</span>
-            <h3 class="bujo-article-title">從上班族到公司創辦人：Heptabase 數位子彈筆記工作坊精華</h3>
-            <p class="bujo-article-desc">一場公開直播工作坊的完整重點整理，直接看懂日誌、月誌、年誌如何互相串聯。</p>
-            <div class="bujo-article-foot">
-              <span class="media-date">系統實戰</span>
-              <a class="text-link" href="https://drawwow.com/bujo-workshop-highlights/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
-            </div>
-          </article>
+            <article class="bujo-article-card">
+              <span class="step-tag">瓦基專訪</span>
+              <h3 class="bujo-article-title">透過數位子彈筆記改變人生：瓦基訪談伊恩精華文章</h3>
+              <p class="bujo-article-desc">在《下一本讀什麼》受訪的文字精華：我是如何靠記錄與反思從上班族走到全職創作。</p>
+              <div class="bujo-article-foot">
+                <span class="media-date">受訪精華</span>
+                <a class="text-link" href="https://drawwow.com/waki-bujo/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
+              </div>
+            </article>
+
+            <article class="bujo-article-card">
+              <span class="step-tag">工作坊精華</span>
+              <h3 class="bujo-article-title">從上班族到公司創辦人：Heptabase 數位子彈筆記工作坊精華</h3>
+              <p class="bujo-article-desc">一場公開直播工作坊的完整重點整理，直接看懂日誌、月誌、年誌如何互相串聯。</p>
+              <div class="bujo-article-foot">
+                <span class="media-date">系統實戰</span>
+                <a class="text-link" href="https://drawwow.com/bujo-workshop-highlights/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
+              </div>
+            </article>
+          </div>
         </div>
 
         <!-- 手寫精選 6 篇 -->
-        <div class="bujo-articles-grid" id="panel-analog" role="tabpanel" aria-labelledby="tab-analog" hidden>
-          <article class="bujo-article-card">
-            <span class="step-tag">新手起手式</span>
-            <h3 class="bujo-article-title">Bullet Journal 子彈筆記怎麼寫？最簡單的 5 個步驟</h3>
-            <p class="bujo-article-desc">拿掉所有複雜裝飾，只要 5 個最基本的步驟，今天就用一本空白筆記本開始寫。</p>
-            <div class="bujo-article-foot">
-              <span class="media-date">手寫子彈筆記</span>
-              <a class="text-link" href="https://drawwow.com/how-to-bullet-journal/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
+        <div class="bujo-article-panel" id="panel-analog" role="tabpanel" aria-labelledby="tab-analog" hidden>
+          <div class="swipe-hint" aria-label="左右滑動操作提示">
+            <span>← 左右滑動看 6 篇手寫精選</span>
+            <div class="swipe-hint-controls">
+              <span class="swipe-counter" data-swipe-counter="bujo-analog-rail">1 / 6</span>
+              <button type="button" class="swipe-nav-btn" data-swipe-prev="bujo-analog-rail" aria-label="上一篇">‹</button>
+              <button type="button" class="swipe-nav-btn" data-swipe-next="bujo-analog-rail" aria-label="下一篇">›</button>
             </div>
-          </article>
+          </div>
 
-          <article class="bujo-article-card">
-            <span class="step-tag">閱讀筆記</span>
-            <h3 class="bujo-article-title">《子彈思考整理術》子彈筆記能改變人生的 10 個原因</h3>
-            <p class="bujo-article-desc">整理原著核心觀念：為什麼這套方法不只是待辦清單，而是幫你找回方向的正念工具。</p>
-            <div class="bujo-article-foot">
-              <span class="media-date">核心觀念</span>
-              <a class="text-link" href="https://drawwow.com/bullet-journal-life-changing/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
-            </div>
-          </article>
+          <div class="bujo-articles-grid bujo-mobile-rail" id="bujo-analog-rail" data-swipe-rail="bujo-analog-rail">
+            <article class="bujo-article-card">
+              <span class="step-tag">新手起手式</span>
+              <h3 class="bujo-article-title">Bullet Journal 子彈筆記怎麼寫？最簡單的 5 個步驟</h3>
+              <p class="bujo-article-desc">拿掉所有複雜裝飾，只要 5 個最基本的步驟，今天就用一本空白筆記本開始寫。</p>
+              <div class="bujo-article-foot">
+                <span class="media-date">手寫子彈筆記</span>
+                <a class="text-link" href="https://drawwow.com/how-to-bullet-journal/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
+              </div>
+            </article>
 
-          <article class="bujo-article-card">
-            <span class="step-tag">習慣養成</span>
-            <h3 class="bujo-article-title">運用原子習慣，輕鬆養成每天寫子彈筆記習慣的 4 個方法</h3>
-            <p class="bujo-article-desc">寫了三天就放棄？把《原子習慣》四法則套進筆記日常，讓你自然而然每天翻開。</p>
-            <div class="bujo-article-foot">
-              <span class="media-date">持續實踐</span>
-              <a class="text-link" href="https://drawwow.com/bujo-habits/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
-            </div>
-          </article>
+            <article class="bujo-article-card">
+              <span class="step-tag">閱讀筆記</span>
+              <h3 class="bujo-article-title">《子彈思考整理術》子彈筆記能改變人生的 10 個原因</h3>
+              <p class="bujo-article-desc">整理原著核心觀念：為什麼這套方法不只是待辦清單，而是幫你找回方向的正念工具。</p>
+              <div class="bujo-article-foot">
+                <span class="media-date">核心觀念</span>
+                <a class="text-link" href="https://drawwow.com/bullet-journal-life-changing/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
+              </div>
+            </article>
 
-          <article class="bujo-article-card">
-            <span class="step-tag">方式選擇</span>
-            <h3 class="bujo-article-title">數位子彈筆記 vs 傳統手寫子彈筆記：哪個更適合你？</h3>
-            <p class="bujo-article-desc">從使用成本、專注度、搜尋效率到攜帶便利性逐項比較，幫你挑出最適合現階段的工具。</p>
-            <div class="bujo-article-foot">
-              <span class="media-date">比較指南</span>
-              <a class="text-link" href="https://drawwow.com/bujo-digital-vs-analog/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
-            </div>
-          </article>
+            <article class="bujo-article-card">
+              <span class="step-tag">習慣養成</span>
+              <h3 class="bujo-article-title">運用原子習慣，輕鬆養成每天寫子彈筆記習慣的 4 個方法</h3>
+              <p class="bujo-article-desc">寫了三天就放棄？把《原子習慣》四法則套進筆記日常，讓你自然而然每天翻開。</p>
+              <div class="bujo-article-foot">
+                <span class="media-date">持續實踐</span>
+                <a class="text-link" href="https://drawwow.com/bujo-habits/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
+              </div>
+            </article>
 
-          <article class="bujo-article-card">
-            <span class="step-tag">真實案例</span>
-            <h3 class="bujo-article-title">如何用子彈筆記改變人生？從內向老師到創業家的真實案例</h3>
-            <p class="bujo-article-desc">分享我自己如何透過一本筆記本把模糊的想法變成行動計畫，一步步走出轉職路。</p>
-            <div class="bujo-article-foot">
-              <span class="media-date">伊恩故事</span>
-              <a class="text-link" href="https://drawwow.com/bujo-change/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
-            </div>
-          </article>
+            <article class="bujo-article-card">
+              <span class="step-tag">方式選擇</span>
+              <h3 class="bujo-article-title">數位子彈筆記 vs 傳統手寫子彈筆記：哪個更適合你？</h3>
+              <p class="bujo-article-desc">從使用成本、專注度、搜尋效率到攜帶便利性逐項比較，幫你挑出最適合現階段的工具。</p>
+              <div class="bujo-article-foot">
+                <span class="media-date">比較指南</span>
+                <a class="text-link" href="https://drawwow.com/bujo-digital-vs-analog/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
+              </div>
+            </article>
 
-          <article class="bujo-article-card">
-            <span class="step-tag">畫畫結合</span>
-            <h3 class="bujo-article-title">在子彈筆記中畫畫，幫助記憶、思考的 3 個觀念</h3>
-            <p class="bujo-article-desc">不需要會畫插畫，只要簡單的線條與小圖示，就能讓你的筆記更好看也更記得住。</p>
-            <div class="bujo-article-foot">
-              <span class="media-date">手寫子彈筆記</span>
-              <a class="text-link" href="https://drawwow.com/bulletjournal-drawing/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
-            </div>
-          </article>
+            <article class="bujo-article-card">
+              <span class="step-tag">真實案例</span>
+              <h3 class="bujo-article-title">如何用子彈筆記改變人生？從內向老師到創業家的真實案例</h3>
+              <p class="bujo-article-desc">分享我自己如何透過一本筆記本把模糊的想法變成行動計畫，一步步走出轉職路。</p>
+              <div class="bujo-article-foot">
+                <span class="media-date">伊恩故事</span>
+                <a class="text-link" href="https://drawwow.com/bujo-change/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
+              </div>
+            </article>
+
+            <article class="bujo-article-card">
+              <span class="step-tag">畫畫結合</span>
+              <h3 class="bujo-article-title">在子彈筆記中畫畫，幫助記憶、思考的 3 個觀念</h3>
+              <p class="bujo-article-desc">不需要會畫插畫，只要簡單的線條與小圖示，就能讓你的筆記更好看也更記得住。</p>
+              <div class="bujo-article-foot">
+                <span class="media-date">手寫子彈筆記</span>
+                <a class="text-link" href="https://drawwow.com/bulletjournal-drawing/" target="_blank" rel="noopener noreferrer">閱讀全文 ↗</a>
+              </div>
+            </article>
+          </div>
         </div>
 
         <div class="bujo-archive-links">
-          <a class="btn btn-ink btn-sm" href="https://drawwow.com/tag/%e6%95%b8%e4%bd%8d%e5%ad%90%e5%bd%88%e7%ad%86%e8%a8%98/" target="_blank" rel="noopener noreferrer">看全部 40 篇數位文章 ↗</a>
-          <a class="btn btn-ink btn-sm" href="https://drawwow.com/tag/%e6%89%8b%e5%af%ab%e5%ad%90%e5%bd%88%e7%ad%86%e8%a8%98/" target="_blank" rel="noopener noreferrer">看全部 13 篇手寫文章 ↗</a>
+          <a class="btn btn-ink btn-sm" href="https://drawwow.com/tag/%e6%95%b8%e4%bd%8d%e5%ad%90%e5%bd%88%e7%ad%86%e8%a8%98/" target="_blank" rel="noopener noreferrer">全部數位文章 ↗</a>
+          <a class="btn btn-ink btn-sm" href="https://drawwow.com/tag/%e6%89%8b%e5%af%ab%e5%ad%90%e5%bd%88%e7%ad%86%e8%a8%98/" target="_blank" rel="noopener noreferrer">全部手寫文章 ↗</a>
         </div>
       </div>
     </section>
@@ -642,7 +691,13 @@
           btn.setAttribute('aria-selected', active ? 'true' : 'false');
         });
         Object.keys(panels).forEach(function (k) {
-          if (panels[k]) panels[k].hidden = (k !== key);
+          if (panels[k]) {
+            panels[k].hidden = (k !== key);
+            if (k === key) {
+              var rail = panels[k].querySelector('[data-swipe-rail]');
+              if (rail) rail.scrollLeft = 0;
+            }
+          }
         });
       }
       tabs.forEach(function (btn) {

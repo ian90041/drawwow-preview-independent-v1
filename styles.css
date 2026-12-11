@@ -4615,11 +4615,11 @@ a.owner-trust-pill:focus-visible {
 }
 
 .bio-links-column {
-  max-width: 460px;
+  max-width: 360px;
   margin-inline: auto;
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 26px;
 }
 
 .bio-profile {
@@ -4631,13 +4631,11 @@ a.owner-trust-pill:focus-visible {
 }
 
 .bio-avatar {
-  width: 148px;
-  height: 148px;
+  width: 152px;
+  height: 152px;
   border-radius: 50%;
-  border: var(--border-ink-thick);
-  box-shadow: var(--shadow-card);
   overflow: hidden;
-  background: var(--bg-sand);
+  background: transparent;
   margin-bottom: 6px;
 }
 
@@ -4693,10 +4691,10 @@ a.owner-trust-pill:focus-visible {
 .bio-link-card {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 13px 16px;
+  gap: 13px;
+  padding: 12px 15px;
   border-radius: var(--radius-md);
-  background: var(--bg-card);
+  background: #FFFFFF;
   border: var(--border-ink);
   box-shadow: var(--shadow-card-sm);
   text-decoration: none;
@@ -4707,7 +4705,7 @@ a.owner-trust-pill:focus-visible {
 .bio-link-card:hover {
   transform: translate(-1px, -1px);
   box-shadow: var(--shadow-card);
-  background: #FFF9EE;
+  background: #FFFFFF;
 }
 
 .bio-link-card:active {
@@ -4716,29 +4714,27 @@ a.owner-trust-pill:focus-visible {
 }
 
 .bio-link-card--featured {
-  background: var(--bg-sand);
+  background: #FFFFFF;
   border: var(--border-ink-thick);
   box-shadow: var(--shadow-card);
 }
 
 .bio-link-card--featured:hover {
-  background: #F4E7CF;
+  background: #FFFFFF;
   box-shadow: 5px 6px 0 var(--ink-dark);
 }
 
 .bio-link-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: var(--bg-paper);
-  border: 1.5px solid var(--ink-dark);
-  box-shadow: 2px 2px 0 var(--ink-dark);
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--ink-warm);
-  font-size: 1.05rem;
   overflow: hidden;
 }
 
@@ -4747,12 +4743,16 @@ a.owner-trust-pill:focus-visible {
   height: 100%;
   object-fit: cover;
   display: block;
+  border-radius: 7px;
 }
 
-.bio-link-card--featured .bio-link-icon {
-  background: var(--ink-warm);
-  color: #FFFDF8;
-  border-color: var(--ink-dark);
+.bio-link-icon--hepta {
+  border: 1px solid rgba(89, 58, 55, 0.22);
+  background: #FFFFFF;
+  font-family: var(--font-num);
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: #1F1F1F;
 }
 
 .bio-link-body {
@@ -4764,14 +4764,14 @@ a.owner-trust-pill:focus-visible {
 }
 
 .bio-link-title {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 800;
   color: var(--ink-deep);
   line-height: 1.35;
 }
 
 .bio-link-sub {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: var(--ink-muted);
   line-height: 1.45;
@@ -4788,7 +4788,7 @@ a.owner-trust-pill:focus-visible {
 }
 
 .bio-feature-card {
-  background: var(--bg-card);
+  background: #FFFFFF;
   border: var(--border-ink);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -4802,7 +4802,6 @@ a.owner-trust-pill:focus-visible {
   aspect-ratio: 16 / 9;
   border-radius: var(--radius-md);
   background: var(--bg-sand);
-  border: 1.5px solid var(--ink-dark);
   overflow: hidden;
 }
 
@@ -4854,7 +4853,7 @@ a.owner-trust-pill:focus-visible {
   margin: 0;
   padding: 10px 12px;
   border-left: 3.5px solid var(--ink-warm);
-  background: var(--bg-sand);
+  background: var(--bg-paper);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   font-size: 0.92rem;
   font-weight: 800;
@@ -4900,13 +4899,13 @@ a.owner-trust-pill:focus-visible {
 .bio-feature-cta-stack .bio-link-card {
   padding: 10px 12px;
   gap: 11px;
-  background: var(--bg-paper);
+  background: #FFFFFF;
 }
 
 .bio-feature-cta-stack .bio-link-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
 }
 
 .bio-feature-cta-stack .bio-link-title {

@@ -4777,9 +4777,9 @@ a.owner-trust-pill:focus-visible {
   line-height: 1.45;
 }
 
-/* 下方 3 張精選介紹卡（電腦版三欄並排，手機版單欄，與原 /bio/ 一致） */
+/* 下方 4 張精選服務與節目介紹卡（電腦版 2×2 對稱並排，手機版單欄） */
 .bio-feature-grid {
-  max-width: 1020px;
+  max-width: 840px;
   margin: 44px auto 0;
   display: grid;
   grid-template-columns: 1fr;
@@ -4926,12 +4926,10 @@ a.owner-trust-pill:focus-visible {
     width: 164px;
     height: 164px;
   }
-}
 
-@media (min-width: 900px) {
   .bio-feature-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
   }
 
   .bio-feature-card {
